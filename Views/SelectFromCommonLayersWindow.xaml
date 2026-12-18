@@ -1,0 +1,32 @@
+﻿<Window x:Class="EarthRangerDatabase.Views.SelectFromCommonLayersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EarthRangerDatabase.Views"
+        mc:Ignorable="d"
+        Title="Select layers" Height="292.157" Width="353.922">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Label Content="Select layers to add to map" HorizontalAlignment="Center" VerticalAlignment="Center" Height="30" FontSize="14" FontWeight="Bold"/>
+        <StackPanel Grid.Row="1" Margin="10" x:Name="panelLayers">
+            <CheckBox Content="WPS fishing grounds" Margin="5 5" x:Name="checkWPSFG" Tag="wps fishing grounds"/>
+            <CheckBox Content="FMA boundary" Margin="5 5" x:Name="checkFMABoundary" Tag="fma boundary"/>
+            <CheckBox Content="Municipal waters" Margin="5 5" x:Name="checkMunWater" Tag="municipal waters"/>
+            <CheckBox Content="LGU Poblacion" Margin="5 5" x:Name="checkLGUPoblacion" Tag="lgu poblacion"/>
+            <CheckBox Content="Coral reef area" Margin="5 5" x:Name="checkCorals" Tag="reef area"/>
+            <CheckBox Content="South China Sea features" Margin="5 5" x:Name="checkSCSFeatures" Tag="scs features"/>
+            <CheckBox Content="South China Sea features (minimal set)" Margin="5 5" x:Name="checkSCSFeaturesMinimal" Tag="scs features minimal"/>
+            <CheckBox Content="Depth contours" Margin="5 5" x:Name="checkDepthContours" Tag="depth contours"/>
+            
+        </StackPanel>
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right">
+            <Button Content="Cancel" x:Name="buttonCancel" Click="OnButtonClick" Margin="5 0" Height="25" Width="50" IsCancel="True"/>
+            <Button Content="Ok" IsDefault="True" x:Name="buttonOk" Click="OnButtonClick" Margin="5 0" Height="25" Width="50"/>
+        </WrapPanel>
+    </Grid>
+</Window>

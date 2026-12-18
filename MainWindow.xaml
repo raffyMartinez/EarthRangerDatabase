@@ -1,0 +1,112 @@
+﻿<Window x:Class="EarthRangerDatabase.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:external="clr-namespace:EarthRangerDatabase.Views"
+        xmlns:xctk="http://schemas.xceed.com/wpf/xaml/toolkit"
+        xmlns:local="clr-namespace:EarthRangerDatabase"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="426" Width="800" WindowState="Maximized">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition x:Name="rowToolbar" Height= "60"/>
+            <RowDefinition x:Name="rowMap" Height="*"/>
+            <RowDefinition x:Name="rowCalendar" Height="*"/>
+            <RowDefinition x:Name="rowStats" Height="*"/>
+            <RowDefinition x:Name="rowUsers" Height="*"/>
+            <RowDefinition Height="30"/>
+        </Grid.RowDefinitions>
+        <Menu VerticalAlignment="Center">
+            <MenuItem Header="File" x:Name="menuItemFile" >
+                <MenuItem Header="Log-in" x:Name="menuItemLogIn" Click="OnMenuItemClick"/>
+                <MenuItem Header="New event" x:Name="menuItemNewEvent" Click="OnMenuItemClick"/>
+                <MenuItem Header="Download" x:Name="menuItemDownload" Click="OnMenuItemClick"/>
+                <MenuItem Header="Download users" x:Name="menuDownloadUsers" Click="OnMenuItemClick"/>
+                <MenuItem Header="Build trips" x:Name="menuBuildTrips" Click="OnMenuItemClick"/>
+                <MenuItem Header="Export" x:Name="menuItemExport" Click="OnMenuItemClick"/>
+                <MenuItem Header="Close" x:Name="menuItemClose" Click="OnMenuItemClick"/>
+            </MenuItem>
+            <MenuItem Header="View">
+                <MenuItem Header="Summary" x:Name="menuStats" Click="OnMenuItemClick"/>
+                <MenuItem Header="Map" x:Name="menuItemMap" Click="OnMenuItemClick" />
+                <MenuItem Header="Calendar" x:Name="menuItemCalendar" Click="OnMenuItemClick" />
+                <MenuItem Header="Users" x:Name="menuItemUsers" Click="OnMenuItemClick" />
+            </MenuItem>
+            <MenuItem Header="Help">
+                <MenuItem Header="About this application" x:Name="menuItemAbout" Click="OnMenuItemClick"/>
+            </MenuItem>
+        </Menu>
+        <ToolBarTray Grid.Row="1" Height="55" Grid.ColumnSpan="2">
+            <ToolBar Height="50" Width="Auto" x:Name="toolbar">
+            </ToolBar>
+        </ToolBarTray>
+        <Grid Grid.Row="2" x:Name="gridForMap" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Label Content="Label for map" x:Name="labelForMap" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center"/>
+            <Grid Grid.Row="1" x:Name="gridContainerForMapControl"/>
+        </Grid>
+        <Grid Grid.Row="3" x:Name="gridForCalendar" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TreeView Grid.Row="1" Grid.Column="0" Margin="5 0 5 0" x:Name="calendarTreeView"/>
+            <Label Grid.Row="0" Content="Calendar of events" x:Name="labelForCalendar" Grid.ColumnSpan="2" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center"/>
+            <ScrollViewer Grid.Row="1" Grid.Column="1">
+                <StackPanel >
+                    <DataGrid x:Name="calendarDataGrid" Grid.Row="1" Grid.Column="1" Margin="5 0 5 0" SelectionUnit="Cell"  CurrentCellChanged="OnDataGridCellChanged"  MouseRightButtonUp="OnCreateContextMenu" MouseDoubleClick="OnGridMouseDoubleClick"/>
+                    <Frame  NavigationUIVisibility="Hidden" x:Name="frameSummaryCalendar" HorizontalAlignment="Center" Margin="0 50 0 0">
+                        <Frame.Content>
+                            <external:DataGraphicSummaryPage x:Name="pageSummaryCalendar"/>
+                        </Frame.Content>
+                    </Frame>
+                </StackPanel>
+            </ScrollViewer>
+
+        </Grid>
+        <Grid Grid.Row="4" x:Name="gridForStats" Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="30"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Label Content="Database summary" x:Name="labelForStats" FontWeight="Bold" FontSize="14" HorizontalAlignment="Center"/>
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" PreviewMouseWheel="OnScrollViewerPreviewMouseWheel">
+                <StackPanel  Margin="10">
+                    <!--<Label Content="Summary statistics of event data for FishRight EarthRanger" Margin="0 10 0 5"/>
+                    <xctk:PropertyGrid Margin="5" x:Name="propertyGridStats" Visibility="Visible" ShowSearchBox="False" ShowSortOptions="False"/>-->
+                    <Frame  NavigationUIVisibility="Hidden" x:Name="frameStatSummarry" HorizontalContentAlignment="Center">
+                        <Frame.Content>
+                            <external:DataGraphicSummaryPage x:Name="pageSummary"/>
+                        </Frame.Content>
+                    </Frame>
+                    <Label Content="Possible list of trips that have not returned" Margin="0 10 0 5" x:Name="labelTripsNotReturned"/>
+                    <DataGrid x:Name="unresolvedReturnDateDataGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All" SelectionUnit="FullRow" ItemsSource="{Binding}" MouseDoubleClick="OnGridMouseDoubleClick" CurrentCellChanged="OnDataGridCellChanged" LoadingRow="OnGridLoadingRow"/>
+                    
+                    <!--<Label Content="Overdue boats by organization" Margin="0 10 0 5" x:Name="labelOverdueBoatsByOrg"/>
+                    <DataGrid x:Name="OverdueBoatsByOrgDataGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All" SelectionUnit="FullRow" ItemsSource="{Binding}" MouseDoubleClick="OnGridMouseDoubleClick" CurrentCellChanged="OnDataGridCellChanged" LoadingRow="OnGridLoadingRow"/>-->
+                    
+                    <Label Content="Number of events by month" Margin="0 20 0 5"/>
+                    <DataGrid x:Name="summaryDataGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All" SelectionUnit="Cell" CurrentCellChanged="OnDataGridCellChanged" MouseRightButtonUp="OnCreateContextMenu"/>
+                </StackPanel>
+            </ScrollViewer>
+
+        </Grid>
+        <Grid Grid.Row="5" x:Name="gridForUsers" Visibility="Collapsed">
+            
+        </Grid>
+        <WrapPanel  Grid.Row="6" x:Name="statusPanel" VerticalAlignment="Center">
+            <ProgressBar x:Name="progressBar" Height="20" Width="200" Margin="10 0 0 0"/>
+            <Label x:Name="progressLabel" Content="this is a label for the progress bar"/>
+        </WrapPanel>
+
+    </Grid>
+</Window>

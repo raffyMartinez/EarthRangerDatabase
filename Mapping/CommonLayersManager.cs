@@ -1,0 +1,232 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.IO;
+using MapWinGIS;
+namespace EarthRangerDatabase.Mapping
+{
+    public static class CommonLayersManager
+    {
+        private static MapLayersHandler _mapLayersHandler;
+        public static string LayersFolder = $@"{AppDomain.CurrentDomain.BaseDirectory}\Layers";
+        
+        public static MapLayer GetMapLayer( out string feedback, string key)
+        {
+            feedback = string.Empty;
+            var ml = MapLayersHandler.get_MapLayerByKey(key);
+            if(ml==null)
+            {
+                feedback = "Layer not found";
+            }
+            return ml;
+        }
+        public static MapLayersHandler MapLayersHandler
+        {
+            get { return _mapLayersHandler; }
+            set
+            {
+                _mapLayersHandler = value;
+                //MapLayersViewModel = new MapLayersViewModel(_mapLayersHandler);
+            }
+        }
+
+        public static Shapefile LoadWPSFishingGrounds()
+        {
+            if (Directory.Exists($@"{LayersFolder}\wps fishing grounds"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\wps fishing grounds", "*.shp");
+                {
+                    if (files.Length >= 0)
+                    {
+                        if( MapLayersHandler.FileOpenHandler(files[0], "WPS fishing grounds", layerkey: "wps_fg", isVisible: false).success)
+                        {
+                            return MapLayersHandler.get_MapLayerByKey("wps_fg").LayerObject as Shapefile;
+                        }
+                        
+                    }
+                }
+            }
+            return null;
+        }
+
+
+        public static bool AddWPSFishingGroundsEx(out string feedBack, bool isVisible, bool isLabelled = false)
+        {
+            feedBack = string.Empty;
+            var sf= LoadWPSFishingGrounds();
+            if(sf!=null)
+            {
+                if(isVisible)
+                {
+                    //MapLayersHandler.
+                }
+                if (isLabelled)
+                {
+                    sf.Labels.Generate("[FGName]", tkLabelPositioning.lpCentroid, false);
+                    sf.Labels.FontName = "Arial";
+                    sf.Labels.FontSize = 10;
+                    sf.Labels.FontColor = 0; // RGB integer (0 = Black)
+                    sf.Labels.HaloVisible = true; // Adds a halo for readability
+                    sf.Labels.FrameVisible = false;
+
+                    sf.DefaultDrawingOptions.FillVisible = false;
+                    sf.DefaultDrawingOptions.LineVisible = true;
+
+                    // 5. Make sure labels are visible and redraw the map
+                    sf.Labels.Visible = true;
+
+                }
+                return true;
+            }
+            else
+            {
+                feedBack = "File not found or folder for WPS fishing grounds not found";
+                return false;
+            }
+        }
+        public static bool AddWPSFishingGrounds(out string feedBack, bool isVisible, bool isLabelled = false)
+        {
+            if (Directory.Exists($@"{LayersFolder}\wps fishing grounds"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\wps fishing grounds", "*.shp");
+                {
+                    if (files.Length >= 0)
+                    {
+                        var result = MapLayersHandler.FileOpenHandler(files[0], "WPS fishing grounds", layerkey: "wps_fg", isVisible: isVisible);
+                        if (isLabelled)
+                        {
+                            MapWinGIS.Shapefile sf = (Shapefile)MapLayersHandler.CurrentMapLayer.LayerObject;
+                            sf.Labels.Generate("[FGName]", tkLabelPositioning.lpCentroid, false);
+                            sf.Labels.FontName = "Arial";
+                            sf.Labels.FontSize = 10;
+                            sf.Labels.FontColor = 0; // RGB integer (0 = Black)
+                            sf.Labels.HaloVisible = true; // Adds a halo for readability
+                            sf.Labels.FrameVisible = false;
+
+                            sf.DefaultDrawingOptions.FillVisible = false;
+                            sf.DefaultDrawingOptions.LineVisible= true;
+
+                            // 5. Make sure labels are visible and redraw the map
+                            sf.Labels.Visible = true;
+
+                        }
+                        feedBack = result.errMsg;
+                        return result.success;
+                    }
+                    else
+                    {
+                        feedBack = "File not found";
+                    }
+                }
+            }
+            feedBack = "Folder for WPS fishing grounds not found";
+            return false;
+        }
+        public static bool AddSCSFeatures(out string feedBack, bool isVisible, bool isLabelled = false)
+        {
+            if (Directory.Exists($@"{LayersFolder}\scs features"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\scs features", "*.shp");
+                {
+                    if (files.Length >= 0)
+                    {
+                        var result = MapLayersHandler.FileOpenHandler(files[0], "South China Sea features", layerkey: "scs_features", isVisible: isVisible);
+                        if (isLabelled)
+                        {
+                            MapWinGIS.Shapefile sf = (Shapefile)MapLayersHandler.CurrentMapLayer.LayerObject;
+                            sf.Labels.Generate("[ph_name]", tkLabelPositioning.lpCentroid, false);
+                            sf.Labels.FontName = "Arial";
+                            sf.Labels.FontSize = 10;
+                            sf.Labels.FontColor = 0; // RGB integer (0 = Black)
+                            sf.Labels.HaloVisible = true; // Adds a halo for readability
+                            sf.Labels.FrameVisible = false;
+
+                            // 5. Make sure labels are visible and redraw the map
+                            sf.Labels.Visible = true;
+                            
+                        }
+                        feedBack = result.errMsg;
+                        return result.success;
+                    }
+                    else
+                    {
+                        feedBack = "File not found";
+                    }
+                }
+            }
+            feedBack = "Folder for SCS Features not found";
+            return false;
+        }
+        public static bool AddFMABoundaryLines(out string feedBack, bool isVisible)
+        {
+            if (Directory.Exists($@"{LayersFolder}\fma boundary"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\fma boundary", "*.shp");
+                {
+                    if (files.Length >= 0)
+                    {
+                        var result = MapLayersHandler.FileOpenHandler(files[0], "FMA boundaries", layerkey: "fma_boundaries", isVisible: isVisible);
+                        feedBack = result.errMsg;
+                        return result.success;
+                    }
+                    else
+                    {
+                        feedBack = "File not found";
+                    }
+                }
+            }
+            feedBack = "Folder for FMA boundaries not found";
+            return false;
+        }
+
+        //public static bool AddLGUPoblacion(out string feedback, bool isVisible)
+        //{
+        //}
+            public static bool AddReefArea(out string feedback, bool isVisible)
+        {
+            if (Directory.Exists($@"{LayersFolder}\reef area"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\reef area", "*.shp");
+                if (files.Length > 0)
+                {
+                    var result = MapLayersHandler.FileOpenHandler(files[0], "Reef area", layerkey: "reef_area", isVisible: isVisible);
+                    var sf = (Shapefile)MapLayersHandler.MapLayers[MapLayersHandler.NumLayers - 1].LayerObject;
+                    sf.DefaultDrawingOptions.FillColor = new Utils().ColorByName(tkMapColor.DodgerBlue);
+                    sf.DefaultDrawingOptions.LineVisible = false;
+                    feedback = result.errMsg;
+                    return result.success;
+                }
+                else
+                {
+                    feedback = "File not found";
+                    return false;
+                }
+            }
+            feedback = "Folder of reef area not found";
+            return false;
+        }
+        public static bool AddMunicipalWaterLines(out string feedBack, bool isVisible)
+        {
+            if (Directory.Exists($@"{LayersFolder}\municipal waters lines"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\municipal waters lines", "*.shp");
+                {
+                    if (files.Length >= 0)
+                    {
+                        var result = MapLayersHandler.FileOpenHandler(files[0], "Municipal waters", layerkey: "municipal_waters", isVisible: isVisible);
+                        feedBack = result.errMsg;
+                        return result.success;
+                    }
+                    else
+                    {
+                        feedBack = "File not found";
+                    }
+                }
+            }
+            feedBack = "Folder for municipal waters not found";
+            return false;
+        }
+    }
+}

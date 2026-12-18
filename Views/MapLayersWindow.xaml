@@ -1,0 +1,59 @@
+﻿<Window x:Class="EarthRangerDatabase.Views.MapLayersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EarthRangerDatabase.Views"
+        xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+        xmlns:dd="urn:gong-wpf-dragdrop"
+        mc:Ignorable="d"
+        Title="MapLayersWindow" Height="450" Width="270"
+        MinWidth="270" MinHeight="200">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="Auto"/>
+
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <Menu>
+                <MenuItem Header="File">
+                    <MenuItem Header="Close" x:Name="menuItemClose" Click="OnMenuClick"/>
+                </MenuItem>
+            </Menu>
+            <ToolBar>
+                <Button ToolTip="Add layer" Width="24" Height="24" x:Name="buttonAddLayer" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/add_layer.svg"/>
+                </Button>
+                <Button ToolTip="Remove layer" Width="24" Height="24" x:Name="buttonRemoveLayer" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/remove_layer.svg"/>
+                </Button>
+                <Button ToolTip="Layer attributes" Width="24" Height="24" x:Name="buttonLayerAttrib" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/open_attributes.svg"/>
+                </Button>
+            </ToolBar>
+        </StackPanel>
+                <DataGrid x:Name="dataGridLayers" Grid.Row="1"  CanUserAddRows="False" ItemsSource="{Binding}" 
+                  HeadersVisibility="None" GridLinesVisibility="None" HorizontalScrollBarVisibility="Disabled"
+                  Background="{DynamicResource {x:Static SystemColors.WindowBrushKey}}" 
+                  dd:DragDrop.IsDragSource="True" 
+                  dd:DragDrop.IsDropTarget="True"
+                  dd:DragDrop.DropHandler="{Binding}">
+                                <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Properties" Click="OnMenuClick"/>
+                    <MenuItem Header="Zoom to layer" Click="OnMenuClick"/>
+                    <MenuItem Header="Export" Click="OnMenuClick"/>
+                    <MenuItem Header="Set visibility..." Click="OnMenuClick"/>
+                    <MenuItem Header="Convex hull" Click="OnMenuClick" x:Name="menuConvexHull" Visibility="Collapsed"/>
+                    <MenuItem Header="Categorize" Click="OnMenuClick" x:Name="menuCategorize" Visibility="Collapsed"/>
+                    <MenuItem Header="Merge" Click="OnMenuClick" x:Name="menuMerge" Visibility="Collapsed"/>
+                    <Separator/>
+                    <MenuItem Header="Get depth" x:Name="menuGetDepth" Visibility="Collapsed" IsCheckable="True" Checked="OnMenuCheckChange" Unchecked="OnMenuCheckChange"/>
+
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
+    </Grid>
+</Window>

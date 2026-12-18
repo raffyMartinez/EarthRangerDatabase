@@ -1,0 +1,16 @@
+﻿<UserControl x:Class="EarthRangerDatabase.Views.FishingGroundSelectControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:EarthRangerDatabase.Views"
+             mc:Ignorable="d" Height="30" Width="300">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <ComboBox Name="cboFishingGrounds" Margin="5 2" SelectionChanged="onCBOSelectionChanged"/>
+        <Button x:Name="buttonShowFG" Grid.Column="1" Width="50" Content="Show" Margin="5 2" Click="onButtonClick"/>
+    </Grid>
+</UserControl>

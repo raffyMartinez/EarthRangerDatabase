@@ -1,0 +1,254 @@
+<ResourceDictionary xmlns="http://microsoft.com"
+                    xmlns:x="http://microsoft.com">
+
+    <!-- Shared Colors, Brushes & Pens -->
+    <SolidColorBrush x:Key="IconPrimaryBrush" Color="#1E293B"/>
+    <SolidColorBrush x:Key="IconAccentBrush" Color="#0284C7"/>
+    <SolidColorBrush x:Key="IconSecondaryAccentBrush" Color="#38BDF8"/>
+
+    <Pen x:Key="PrimaryPen" Brush="{StaticResource IconPrimaryBrush}" Thickness="1.75"
+         StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/>
+    <Pen x:Key="AccentPen" Brush="{StaticResource IconAccentBrush}" Thickness="1.75"
+         StartLineCap="Round" EndLineCap="Round" LineJoin="Round"/>
+
+    <!-- ========================================== -->
+    <!-- 1. MAP NAVIGATION                          -->
+    <!-- ========================================== -->
+
+    <!-- 1. Pan -->
+    <DrawingImage x:Key="IconPan">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M18,11 V6 A2,2 0 0 0 16,4 A2,2 0 0 0 14,6 V10 M14,10 V4 A2,2 0 0 0 12,2 A2,2 0 0 0 10,4 V10.5 M10,10.5 V6 A2,2 0 0 0 8,4 A2,2 0 0 0 6,6 V14 M18,8 A2,2 0 1 1 22,8 V14 A8,8 0 0 1 14,22 H12 C9.2,22 7.5,21.14 6.01,19.66 L2.41,16.06 A2,2 0 0 1 5.24,13.24 L7,15"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 2. Zoom In -->
+    <DrawingImage x:Key="IconZoomIn">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M18,11 A7,7 0 1 1 4,11 A7,7 0 1 1 18,11 Z M21,21 L16.65,16.65"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M11,8 V14 M8,11 H14"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 3. Zoom Out -->
+    <DrawingImage x:Key="IconZoomOut">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M18,11 A7,7 0 1 1 4,11 A7,7 0 1 1 18,11 Z M21,21 L16.65,16.65"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M8,11 H14"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 4. Full Extent (Philippine EEZ) -->
+    <DrawingImage x:Key="IconFullExtentPH">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M3,7 V3 H7 M21,7 V3 H17 M3,17 V21 H7 M21,17 V21 H17"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M12.5,5.5 V9 L11.5,10.5 V12 M14,12.5 L15.5,14 M11,13.5 L9.5,15.5 M13.5,15.5 L15,18 H12.5 L11.5,16.5"/>
+                <GeometryDrawing Brush="{StaticResource IconAccentBrush}" Geometry="M9.2,16.5 A0.7,0.7 0 1 1 7.8,16.5 A0.7,0.7 0 1 1 9.2,16.5 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 5. Previous Extent -->
+    <DrawingImage x:Key="IconPreviousExtent">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M9,14 L4,9 L9,4"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M4,9 H14.5 A5.5,5.5 0 0 1 20,14.5 A5.5,5.5 0 0 1 14.5,20 H11"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 6. Next Extent -->
+    <DrawingImage x:Key="IconNextExtent">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M15,14 L20,9 L15,4"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M20,9 H9.5 A5.5,5.5 0 0 0 4,14.5 A5.5,5.5 0 0 0 9.5,20 H13"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 7. Zoom to Layer -->
+    <DrawingImage x:Key="IconZoomToLayer">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M12,3 L2,8 L12,13 L22,8 Z M2,13 L11,17.5"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M20,16.5 A3.5,3.5 0 1 1 13,16.5 A3.5,3.5 0 1 1 20,16.5 Z M19.2,19.2 L21.5,21.5"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- ========================================== -->
+    <!-- 2. SELECTION & FEATURE INSPECTION          -->
+    <!-- ========================================== -->
+
+    <!-- 8. Select Features -->
+    <DrawingImage x:Key="IconSelectFeatures">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M4,7 V5 A1,1 0 0 1 5,4 H7 M11,4 H13 M17,4 H19 A1,1 0 0 1 20,5 V7 M20,11 V13 M4,11 V13 M4,17 V19 A1,1 0 0 0 5,20 H7"/>
+                <GeometryDrawing Brush="{StaticResource IconAccentBrush}" Pen="{StaticResource AccentPen}" Geometry="M13,13 L20,16 L17,17.5 L15.5,20.5 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 9. Clear Selection -->
+    <DrawingImage x:Key="IconClearSelection">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M4,7 V5 A1,1 0 0 1 5,4 H7 M11,4 H13 M17,4 H19 A1,1 0 0 1 20,5 V7 M4,11 V13 M4,17 V19 A1,1 0 0 0 5,20 H7"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M21,16.5 A4.5,4.5 0 1 1 12,16.5 A4.5,4.5 0 1 1 21,16.5 Z M14.8,14.8 L18.2,18.2 M18.2,14.8 L14.8,18.2"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 10. Zoom to Selected -->
+    <DrawingImage x:Key="IconZoomToSelected">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M5,3 H19 A2,2 0 0 1 21,5 V19 A2,2 0 0 1 19,21 H5 A2,2 0 0 1 3,19 V5 A2,2 0 0 1 5,3 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M7,11 V7 H11 M17,13 V17 H13 M7,7 L10.5,10.5 M17,17 L13.5,13.5"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 11. Identify / Info -->
+    <DrawingImage x:Key="IconIdentify">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M4,4 L9.5,17 L11.5,12.5 L16,10.5 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M21,16.5 A4.5,4.5 0 1 1 12,16.5 A4.5,4.5 0 1 1 21,16.5 Z M16.5,16 V18.5"/>
+                <GeometryDrawing Brush="{StaticResource IconAccentBrush}" Geometry="M17.1,14.2 A0.6,0.6 0 1 1 15.9,14.2 A0.6,0.6 0 1 1 17.1,14.2 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- ========================================== -->
+    <!-- 3. LAYERS & MAP DISPLAY                    -->
+    <!-- ========================================== -->
+
+    <!-- 12. Layers List -->
+    <DrawingImage x:Key="IconLayers">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M12,2 L2,7 L12,12 L22,7 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M2,12 L12,17 L22,12 M2,17 L12,22 L22,17"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 13. Legend -->
+    <DrawingImage x:Key="IconLegend">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconAccentBrush}" Geometry="M3,4 H6.5 V7.5 H3 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconSecondaryAccentBrush}" Geometry="M3,10.25 H6.5 V13.75 H3 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconPrimaryBrush}" Geometry="M3,16.5 H6.5 V20 H3 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M10,5.75 H21 M10,12 H21 M10,18.25 H21"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 14. Basemap Switcher -->
+    <DrawingImage x:Key="IconBasemapSwitcher">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <!-- Top-left and bottom-right outline tiles -->
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M4,3 H9.5 A1,1 0 0 1 10.5,4 V9.5 A1,1 0 0 1 9.5,10.5 H4 A1,1 0 0 1 3,9.5 V4 A1,1 0 0 1 4,3 Z M14.5,13.5 H20 A1,1 0 0 1 21,14.5 V20 A1,1 0 0 1 20,21 H14.5 A1,1 0 0 1 13.5,20 V14.5 A1,1 0 0 1 14.5,13.5 Z"/>
+                <!-- Top-right and bottom-left filled accent tiles -->
+                <GeometryDrawing Brush="{StaticResource IconAccentBrush}" Pen="{StaticResource AccentPen}" Geometry="M14.5,3 H20 A1,1 0 0 1 21,4 V9.5 A1,1 0 0 1 20,10.5 H14.5 A1,1 0 0 1 13.5,9.5 V4 A1,1 0 0 1 14.5,3 Z M4,13.5 H9.5 A1,1 0 0 1 10.5,14.5 V20 A1,1 0 0 1 9.5,21 H4 A1,1 0 0 1 3,20 V14.5 A1,1 0 0 1 4,13.5 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- ========================================== -->
+    <!-- 4. ATTRIBUTE TABLE & GIS UTILITIES         -->
+    <!-- ========================================== -->
+
+    <!-- 15. Refresh Map -->
+    <DrawingImage x:Key="IconRefreshMap">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M21,12 A9,9 0 0 0 6,5.3 L3,8 M3,12 A9,9 0 0 0 18,18.7 L21,16"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M3,3 V8 H8 M21,21 V16 H16"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 16. Open Attribute Table -->
+    <DrawingImage x:Key="IconAttributeTable">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Brush="{StaticResource IconAccentBrush}" Geometry="M3,4 H21 V8 H3 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M4.5,4 H19.5 A1.5,1.5 0 0 1 21,5.5 V18.5 A1.5,1.5 0 0 1 19.5,20 H4.5 A1.5,1.5 0 0 1 3,18.5 V5.5 A1.5,1.5 0 0 1 4.5,4 Z M3,8 H21 M3,12 H21 M3,16 H21 M9,8 V20 M15,8 V20"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 17. Select by Attributes / Filter -->
+    <DrawingImage x:Key="IconSelectByAttributes">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M11,19 H4 A1,1 0 0 1 3,18 V5 A1,1 0 0 1 4,4 H18 A1,1 0 0 1 19,5 V9 M3,8 H19 M3,12 H12 M8,4 V19"/>
+                <GeometryDrawing Brush="{StaticResource IconAccentBrush}" Pen="{StaticResource AccentPen}" Geometry="M12,12 H22 L18,16.5 V21 L16,20 V16.5 Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 18. Measure -->
+    <DrawingImage x:Key="IconMeasure">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M21.3,8.7 L8.7,21.3 C7.7,22.3 6.2,22.3 5.3,21.3 L2.7,18.7 C1.7,17.7 1.7,16.2 2.7,15.3 L15.3,2.7 C16.3,1.7 17.8,1.7 18.7,2.7 L21.3,5.3 C22.3,6.3 22.3,7.8 21.3,8.7 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M7.5,10.5 L9.5,12.5 M10.5,7.5 L12.5,9.5 M13.5,4.5 L15.5,6.5 M4.5,13.5 L6.5,15.5"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 19. Search / Go to XY -->
+    <DrawingImage x:Key="IconSearchXY">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M20,10 C20,16 12,22 12,22 C12,22 4,16 4,10 A8,8 0 0 1 20,10 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M15,10 A3,3 0 1 1 9,10 A3,3 0 1 1 15,10 Z M12,5.5 V7 M12,13 V14.5 M7.5,10 H9 M15,10 H16.5"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <!-- 20. Bookmarks -->
+    <DrawingImage x:Key="IconBookmarks">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z"/>
+                <GeometryDrawing Pen="{StaticResource PrimaryPen}" Geometry="M19,21 L12,17 L5,21 V5 A2,2 0 0 1 7,3 H17 A2,2 0 0 1 19,5 Z"/>
+                <GeometryDrawing Pen="{StaticResource AccentPen}" Geometry="M9,10 H15"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+

@@ -1,0 +1,547 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{AF67E7BF-3188-4D6F-91C2-133D837533D8}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>EarthRangerDatabase</RootNamespace>
+    <AssemblyName>EarthRangerDatabase</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AxInterop.MapWinGIS, Version=4.9.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\dev\5.3 version\AxInterop.MapWinGIS.dll</HintPath>
+    </Reference>
+    <Reference Include="CsvHelper, Version=33.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
+      <HintPath>packages\CsvHelper.33.1.0\lib\net48\CsvHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="GongSolutions.WPF.DragDrop, Version=4.0.0.0, Culture=neutral, PublicKeyToken=91f1945125b7a587, processorArchitecture=MSIL">
+      <HintPath>packages\gong-wpf-dragdrop.4.0.0\lib\net462\GongSolutions.WPF.DragDrop.dll</HintPath>
+    </Reference>
+    <Reference Include="Interop.MapWinGIS, Version=5.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\Interop.MapWinGIS.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.10.0.12\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpVectors.Converters.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=b532964b8548be77, processorArchitecture=MSIL">
+      <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Converters.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpVectors.Core, Version=1.8.5.0, Culture=neutral, PublicKeyToken=7407205e337c98ef, processorArchitecture=MSIL">
+      <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpVectors.Css, Version=1.8.5.0, Culture=neutral, PublicKeyToken=7a46e3f532fdb787, processorArchitecture=MSIL">
+      <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Css.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpVectors.Dom, Version=1.8.5.0, Culture=neutral, PublicKeyToken=517340b6277b1a7a, processorArchitecture=MSIL">
+      <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Dom.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpVectors.Model, Version=1.8.5.0, Culture=neutral, PublicKeyToken=2236cfc76b505845, processorArchitecture=MSIL">
+      <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpVectors.Rendering.Gdi, Version=1.8.5.0, Culture=neutral, PublicKeyToken=03902092284347e3, processorArchitecture=MSIL">
+      <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Rendering.Gdi.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpVectors.Rendering.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=d0902381100df30e, processorArchitecture=MSIL">
+      <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Rendering.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="SharpVectors.Runtime.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=d16e717f0a981fb9, processorArchitecture=MSIL">
+      <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Runtime.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Pipelines, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.IO.Pipelines.10.0.12\lib\net462\System.IO.Pipelines.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Encodings.Web.10.0.12\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=10.0.0.12, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Text.Json.10.0.12\lib\net462\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
+    <Reference Include="Xceed.Wpf.AvalonDock, Version=5.1.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.5.1.2\lib\net40\Xceed.Wpf.AvalonDock.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.Aero, Version=5.1.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.5.1.2\lib\net40\Xceed.Wpf.AvalonDock.Themes.Aero.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.Metro, Version=5.1.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.5.1.2\lib\net40\Xceed.Wpf.AvalonDock.Themes.Metro.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.AvalonDock.Themes.VS2010, Version=5.1.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.5.1.2\lib\net40\Xceed.Wpf.AvalonDock.Themes.VS2010.dll</HintPath>
+    </Reference>
+    <Reference Include="Xceed.Wpf.Toolkit, Version=5.1.0.0, Culture=neutral, PublicKeyToken=3e4669d2f30244f4, processorArchitecture=MSIL">
+      <HintPath>packages\Extended.Wpf.Toolkit.5.1.2\lib\net40\Xceed.Wpf.Toolkit.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Database\DailyCalendarPivotService.cs" />
+    <Compile Include="Database\EarthRangerLogin.cs" />
+    <Compile Include="Database\ERUserMngt.cs" />
+    <Compile Include="Database\Mapwingisocx_version.cs" />
+    <Compile Include="Database\NominatimGeocoder.cs" />
+    <Compile Include="Database\PivotDataService.cs" />
+    <Compile Include="Database\SelectedCellFromDataGrid.cs" />
+    <Compile Include="Database\SerializeWindowState.cs" />
+    <Compile Include="Database\SummaryStat.cs" />
+    <Compile Include="Database\SummaryStatRepository.cs" />
+    <Compile Include="Database\SummaryStatViewModel.cs" />
+    <Compile Include="Database\TimedMessageBox.cs" />
+    <Compile Include="Database\TreeViewCalendarClasses.cs" />
+    <Compile Include="Entities\Boat.cs" />
+    <Compile Include="Entities\BoatsRepository.cs" />
+    <Compile Include="Entities\FisherOrgViewModel.cs" />
+    <Compile Include="Entities\BoatsViewModel.cs" />
+    <Compile Include="Entities\ERUser.cs" />
+    <Compile Include="Entities\ERUserRepository.cs" />
+    <Compile Include="Entities\ERUserViewModel.cs" />
+    <Compile Include="Entities\FisherOrg.cs" />
+    <Compile Include="Entities\FisherOrgRepository.cs" />
+    <Compile Include="Entities\FisherOrgStats.cs" />
+    <Compile Include="Entities\ER_EventUpdate.cs" />
+    <Compile Include="Entities\ER_EventUpdateRepository.cs" />
+    <Compile Include="Entities\ER_EventUpdate_ViewModel.cs" />
+    <Compile Include="Entities\FishingGround.cs" />
+    <Compile Include="Entities\FishingGroundRepository.cs" />
+    <Compile Include="Entities\FishingGroundViewModel.cs" />
+    <Compile Include="Entities\FishingTrip.cs" />
+    <Compile Include="Entities\FishingTripRepository.cs" />
+    <Compile Include="Entities\FishingTripViewModel.cs" />
+    <Compile Include="Entities\ERUserFromServer.cs" />
+    <Compile Include="Entities\ItemsSources\BoatNamesItemSource.cs" />
+    <Compile Include="Entities\ItemsSources\FishingGroundItemsSource.cs" />
+    <Compile Include="Entities\ItemsSources\FisherOrgsItemSource.cs" />
+    <Compile Include="Entities\ItemsSources\PriorityLevelsItemsSource.cs" />
+    <Compile Include="Entities\ItemsSources\StateItemsSource.cs" />
+    <Compile Include="Entities\LocationDetails.cs" />
+    <Compile Include="Entities\NamedExtent.cs" />
+    <Compile Include="Entities\NamedExtentRepository.cs" />
+    <Compile Include="Entities\NamedExtentViewModel.cs" />
+    <Compile Include="Mapping\CommonLayersManager.cs" />
+    <Compile Include="Mapping\CustomTileProviders.cs" />
+    <Compile Include="Mapping\GeoNamesReverseGeocoder.cs" />
+    <Compile Include="Mapping\GeoreferencedImageScanner.cs" />
+    <Compile Include="Mapping\LocationIQGeocoder.cs" />
+    <Compile Include="Mapping\LocationParser.cs" />
+    <Compile Include="Mapping\MappingWindowStateEventArg.cs" />
+    <Compile Include="Mapping\NamedExtentsMapManager.cs" />
+    <Compile Include="Entities\UserProfile.cs" />
+    <Compile Include="Mapping\Callback.cs" />
+    <Compile Include="Mapping\ClassifiedItem.cs" />
+    <Compile Include="Mapping\Colors.cs" />
+    <Compile Include="Mapping\ColorSchemes.cs" />
+    <Compile Include="Mapping\Coordinate.cs" />
+    <Compile Include="Mapping\CreateProxyImageEventArgs.cs" />
+    <Compile Include="Mapping\extension.cs" />
+    <Compile Include="Mapping\globalMapping.cs" />
+    <Compile Include="Mapping\Globals.cs" />
+    <Compile Include="Mapping\GridLayer.cs" />
+    <Compile Include="Mapping\LabelProperty.cs" />
+    <Compile Include="Mapping\LayerEventArg.cs" />
+    <Compile Include="Mapping\MapCursorLocationChangedEventArgs.cs" />
+    <Compile Include="Mapping\MapInterActionHandler.cs" />
+    <Compile Include="Mapping\MapLayer.cs" />
+    <Compile Include="Mapping\MapLayerSequence.cs" />
+    <Compile Include="Mapping\MapLayersHandler.cs" />
+    <Compile Include="Mapping\MapLayersViewModel.cs" />
+    <Compile Include="Mapping\MapLegendManager.cs" />
+    <Compile Include="Mapping\MapWindowManager.cs" />
+    <Compile Include="Mapping\ShapefileAttributeTableManager.cs" />
+    <Compile Include="Mapping\ShapefileFieldSummary.cs" />
+    <Compile Include="Views\FishingGroundInputEditor.cs" />
+    <Compile Include="Views\FishingGroundSelectControl.xaml.cs">
+      <DependentUpon>FishingGroundSelectControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FishingGroundSelectEditor.cs" />
+    <Compile Include="Views\NamedExtentsWindow.xaml.cs">
+      <DependentUpon>NamedExtentsWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Mapping\PointLayerSymbologyHandler.cs" />
+    <Compile Include="Mapping\ShapefileFactory.cs" />
+    <Compile Include="Mapping\ShapefileLabelHandler.cs" />
+    <Compile Include="Mapping\ShapefileLayerHelper.cs" />
+    <Compile Include="Views\CoordiinateInputEditor.cs" />
+    <Compile Include="Views\CoordinateInputControl.xaml.cs">
+      <DependentUpon>CoordinateInputControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DataGraphicSummaryPage.xaml.cs">
+      <DependentUpon>DataGraphicSummaryPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DownloadWindow.xaml.cs">
+      <DependentUpon>DownloadWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\EventDetailsWindow.xaml.cs">
+      <DependentUpon>EventDetailsWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\LoginWindow.xaml.cs">
+      <DependentUpon>LoginWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MapLayersWindow.xaml.cs">
+      <DependentUpon>MapLayersWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MappingWindow.xaml.cs">
+      <DependentUpon>MappingWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MultilineTextEditor.cs" />
+    <Compile Include="Views\ProvideNameDialogWindow.xaml.cs">
+      <DependentUpon>ProvideNameDialogWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ReverseGeocodingWindow.xaml.cs">
+      <DependentUpon>ReverseGeocodingWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SelectedGridRowsSummaryWindow.xaml.cs">
+      <DependentUpon>SelectedGridRowsSummaryWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SelectFromCommonLayersWindow.xaml.cs">
+      <DependentUpon>SelectFromCommonLayersWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SelectNewEventTypeWindow.xaml.cs">
+      <DependentUpon>SelectNewEventTypeWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SelectTilesWindow.xaml.cs">
+      <DependentUpon>SelectTilesWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ShapefileAttributesWindow.xaml.cs">
+      <DependentUpon>ShapefileAttributesWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SplashWindow.xaml.cs">
+      <DependentUpon>SplashWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Database\AddBulkToDatabase.cs" />
+    <Compile Include="Database\AddEventToVM.cs" />
+    <Compile Include="Database\DatabaseUtilitites.cs" />
+    <Compile Include="Database\GetJSONFromEarthRanger.cs" />
+    <Compile Include="Database\Globals.cs" />
+    <Compile Include="Database\Logger.cs" />
+    <Compile Include="Database\MDBColumnInfo.cs" />
+    <Compile Include="Entities\ER_monitoring_event.cs" />
+    <Compile Include="Entities\ER_monitoring_events_repository.cs" />
+    <Compile Include="Entities\ER_monitoring_events_view_model.cs" />
+    <Compile Include="Entities\FR_events.cs" />
+    <Compile Include="Entities\SpeciesCatch.cs" />
+    <Compile Include="Entities\SpeciesCatch_repository.cs" />
+    <Compile Include="Entities\SpeciesCatch_view_model.cs" />
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="Views\FishingGroundSelectControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\NamedExtentsWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\CoordinateInputControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DataGraphicSummaryPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DownloadWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\EventDetailsWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\LoginWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MapLayersWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MappingWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProvideNameDialogWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ReverseGeocodingWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SelectedGridRowsSummaryWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SelectFromCommonLayersWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SelectNewEventTypeWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SelectTilesWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ShapefileAttributesWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SplashWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="MapWinGIS">
+      <Guid>{C368D713-CC5F-40ED-9F53-F84FE197B96A}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\colorschemes.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\calendar2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\table1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\map_screen.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="images\calendar2.png" />
+    <Resource Include="images\exit.png" />
+    <Resource Include="images\grid.png" />
+    <Resource Include="images\table1.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\grid.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\exit.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\map2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\map3.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\addLayers.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\lyers.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\measure.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\zoom+.png" />
+    <Resource Include="Resources\zoom-.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\attributes.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\add_layer.svg" />
+    <Resource Include="Resources\svg_icons\basemap_switch.svg" />
+    <Resource Include="Resources\svg_icons\bookmarks.svg" />
+    <Resource Include="Resources\svg_icons\clear_selection.svg" />
+    <Resource Include="Resources\svg_icons\exit.svg" />
+    <Resource Include="Resources\svg_icons\full_extent.svg" />
+    <Resource Include="Resources\svg_icons\identify_info.svg" />
+    <Resource Include="Resources\svg_icons\layers_lst.svg" />
+    <Resource Include="Resources\svg_icons\legend.svg" />
+    <Resource Include="Resources\svg_icons\measure.svg" />
+    <Resource Include="Resources\svg_icons\next_extent.svg" />
+    <Resource Include="Resources\svg_icons\open_attributes.svg" />
+    <Resource Include="Resources\svg_icons\pan.svg" />
+    <Resource Include="Resources\svg_icons\previous_extent.svg" />
+    <Resource Include="Resources\svg_icons\refresh_map.svg" />
+    <Resource Include="Resources\svg_icons\search.svg" />
+    <Resource Include="Resources\svg_icons\select_by_attributes.svg" />
+    <Resource Include="Resources\svg_icons\select_features.svg" />
+    <Resource Include="Resources\svg_icons\settings.svg" />
+    <Resource Include="Resources\svg_icons\zoom_in.svg" />
+    <Resource Include="Resources\svg_icons\zoom_out.svg" />
+    <Resource Include="Resources\svg_icons\zoom_selected.svg" />
+    <Resource Include="Resources\svg_icons\zoom_to_layer.svg" />
+    <Resource Include="Resources\svg_icons\zoom_to_layer_ex.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\1-21.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\save_map_state.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\arrow.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\remove_layer.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\open map window.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\chose_extents.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\select_from_layers1.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\select_from_layers2.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\cursors\arrow.cur" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\select_by_polygon.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\hf_radio_3.svg" />
+    <Resource Include="Resources\svg_icons\vhf_radio_original 2.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\exit_2.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\svg_icons\calendar.svg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\svg_icons\map_icon.svg" />
+    <Resource Include="Resources\svg_icons\select_tile_provider.svg" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets" Condition="Exists('packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\System.ValueTuple.4.6.2\build\net471\System.ValueTuple.targets'))" />
+  </Target>
+</Project>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Upward Iridium satellite signal arcs (clearly separated above antenna) -->
+  <path d="M13 4.8C14.3 3.7 16.2 3.7 17.5 4.8" />
+  <path d="M11.2 2.8C13.5 0.9 17 0.9 19.3 2.8" />
+
+  <!-- Thick, stubby cylindrical Iridium antenna (right side) -->
+  <rect x="13.8" y="6.8" width="2.9" height="4.2" rx="1" fill="currentColor" fill-opacity="0.2" />
+
+  <!-- Ruggedized handheld inReach body -->
+  <rect x="6.5" y="11" width="11" height="11" rx="2.5" />
+
+  <!-- Compact square GPS/message screen -->
+  <rect x="8.8" y="13" width="6.4" height="4.2" rx="0.7" fill="currentColor" fill-opacity="0.12" />
+
+  <!-- D-pad / navigation & SOS buttons -->
+  <circle cx="10.5" cy="19.3" r="0.85" fill="currentColor" stroke="none" />
+  <circle cx="13.5" cy="19.3" r="0.85" fill="currentColor" stroke="none" />
+</svg>

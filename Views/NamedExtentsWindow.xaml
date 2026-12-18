@@ -1,0 +1,23 @@
+﻿<Window x:Class="EarthRangerDatabase.Views.NamedExtentsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EarthRangerDatabase.Mapping"
+        mc:Ignorable="d"
+        Title="NamedExtentsWindow" Height="339.6" Width="418.4">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="40"/>
+        </Grid.RowDefinitions>
+        <Label Content="Extents of areas of interest" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="14" FontWeight="Bold"/>
+        <ListBox x:Name="listBoxExtents" Grid.Row="1" Margin="5" MouseDoubleClick="onListBoxDoubleClick" SelectionMode="Single"/>
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Center" >
+            <Button Height="25" Width="50" Margin="5,0" x:Name="buttonCancel" Content="Cancel" IsCancel="true" Click="onButtonClick"/>
+            <Button Height="25" Width="50" Margin="5,0" x:Name="buttonAdd" Content="Add"  Click="onButtonClick"/>            
+            <Button Height="25" Width="90" Margin="5,0" x:Name="buttonShowSelected" Content="Show selected"  Click="onButtonClick"/>           
+        </WrapPanel>
+    </Grid>
+</Window>

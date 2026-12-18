@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+ stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Compact high-power HF base transceiver -->
+  <rect x="7.5" y="17.5" width="9" height="4.5" rx="1" />
+  <circle cx="9.8" cy="19.75" r="0.7" fill="currentColor" stroke="none" />
+  <line x1="12" y1="19.75" x2="14.8" y2="19.75" />
+
+  <!-- Tall HF mast antenna -->
+  <line x1="12" y1="17.5" x2="12" y2="5.5" />
+  <line x1="9.5" y1="8.5" x2="14.5" y2="8.5" />
+  <circle cx="12" cy="5.5" r="0.9" fill="currentColor" stroke="none" />
+
+  <!-- Inner high-power wave arcs -->
+  <path d="M7.5 13C5.8 11 5.8 7 7.8 5" />
+  <path d="M16.5 13C18.2 11 18.2 7 16.2 5" />
+
+  <!-- Middle high-power wave arcs -->
+  <path d="M4.8 15C2.2 12 2.2 6 5.2 3" />
+  <path d="M19.2 15C21.8 12 21.8 6 18.8 3" />
+
+  <!-- Outer high-power wave arcs (spanning full icon width) -->
+  <path d="M2.2 17C-0.5 12.8 -0.2 5.2 3.2 1.5" />
+  <path d="M21.8 17C24.5 12.8 24.2 5.2 20.8 1.5" />
+</svg>

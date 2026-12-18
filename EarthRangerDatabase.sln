@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37627.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EarthRangerDatabase", "EarthRangerDatabase.csproj", "{AF67E7BF-3188-4D6F-91C2-133D837533D8}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AF67E7BF-3188-4D6F-91C2-133D837533D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AF67E7BF-3188-4D6F-91C2-133D837533D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AF67E7BF-3188-4D6F-91C2-133D837533D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AF67E7BF-3188-4D6F-91C2-133D837533D8}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {11578D66-3AE0-40F5-892D-121D860A71C4}
+	EndGlobalSection
+EndGlobal

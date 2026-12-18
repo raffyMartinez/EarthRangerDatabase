@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Base transceiver unit -->
+  <rect x="6" y="16" width="12" height="5" rx="1" />
+  <circle cx="9" cy="18.5" r="0.8" fill="currentColor" stroke="none" />
+  <line x1="12" y1="18.5" x2="15.5" y2="18.5" />
+  
+  <!-- Tall HF mast antenna -->
+  <line x1="12" y1="16" x2="12" y2="5" />
+  <line x1="9.5" y1="8" x2="14.5" y2="8" />
+  
+  <!-- Wide skywave propagation arcs -->
+  <path d="M5 11.5C3.5 9.5 3.5 6.5 5.5 4.5" />
+  <path d="M19 11.5C20.5 9.5 20.5 6.5 18.5 4.5" />
+  <path d="M2.5 13.5C0.5 10.5 0.8 5.5 3.8 2.5" />
+  <path d="M21.5 13.5C23.5 10.5 23.2 5.5 20.2 2.5" />
+</svg>

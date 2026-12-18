@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <!-- Background Layer: Minus Badge (Ocean Blue) -->
+  <path fill="#0284c7" d="M 15,17.5 A 1,1 0 0 0 15,19.5 H 21 A 1,1 0 0 0 21,17.5 H 15 Z"/>
+  <!-- Foreground Layer: 3 Stacked Layers (Dark Slate, exact 1.75px uniform wall thickness) -->
+  <path fill="#1e293b" d="M 12,1.2 A 1,1 0 0 0 11.6,1.3 L 1.6,6.3 A 1,1 0 0 0 1.6,8.1 L 11.6,13.1 A 1,1 0 0 0 12.5,13.1 L 22.5,8.1 A 1,1 0 0 0 22.5,6.3 L 12.5,1.3 A 1,1 0 0 0 12,1.2 Z M 12,3.4 L 19.8,7 L 12,10.6 L 4.2,7 L 12,3.4 Z M 2,11 A 1,1 0 0 0 1.6,12.9 L 11.6,17.9 A 1,1 0 0 0 12.5,17.9 L 22.5,12.9 A 1,1 0 0 0 21.6,11.1 L 12,15.9 L 2.4,11.1 A 1,1 0 0 0 2,11 Z M 2,16 A 1,1 0 0 0 1.6,17.9 L 10.6,22.4 A 1,1 0 0 0 11.5,20.6 L 2.5,16.1 A 1,1 0 0 0 2,16 Z"/>
+</svg>

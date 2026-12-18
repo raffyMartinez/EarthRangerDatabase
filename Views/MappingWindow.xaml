@@ -1,0 +1,129 @@
+﻿<Window x:Class="EarthRangerDatabase.Views.MappingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+        Closed ="OnWindowClosed"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EarthRangerDatabase.Views"
+        mc:Ignorable="d"
+        Title="MappingWindow" Height="450" Width="800">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" x:Name="gridRowMap"/>
+            <!--<RowDefinition Height="Auto"/>-->
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <Menu>
+                <MenuItem Header="File" x:Name="menuFile">
+                    <MenuItem Header="Add">
+                        <MenuItem Header="FMA boundaries" x:Name="menuAddFMABoundary" Click="onMenuItemClick"/>
+                        <MenuItem Header="Municipal waters" x:Name="menuAddMunicipalWaters" Click="onMenuItemClick"/>
+                        <MenuItem Header="LGU poblacion" x:Name="menuAddLGUPoblacion" Click="onMenuItemClick"/>
+                        <MenuItem Header="Reef area" x:Name="menuAddReefArea" Click="onMenuItemClick"/>
+                        <MenuItem Header="South China Sea features" x:Name="menuAddSCSFeatures" Click="onMenuItemClick"/>
+                    </MenuItem>
+                    <MenuItem Header="Exit" x:Name="menuFileExit" Click="onMenuItemClick"/>
+                </MenuItem>
+                <MenuItem Header="Extents" x:Name="menuExtents">
+                    <MenuItem Header="Philippines EEz" x:Name="menuExtentsEEZ" Click="onMenuItemClick"/>
+                    <MenuItem Header="List" x:Name="menuExtentsList" Click="onMenuItemClick"/>
+                </MenuItem>
+            </Menu>
+
+            <ToolBar Height="30">
+
+                <Button ToolTip="Add layers" Width="24" Height="24" x:Name="buttonAddLayer" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/add_layer.svg"/>
+                </Button>
+                <Button ToolTip="Layers" Width="24" Height="24" x:Name="buttonLayers" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/layers_lst.svg"/>
+                </Button>
+                <Button ToolTip="Add common layers" Width="24" Height="24" x:Name="buttonSelectFromLayerList" Click="OnToolbarButtonClick" VerticalAlignment="Top">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/select_from_layers2.svg"/>
+                </Button>
+                <Button ToolTip="Select tile provider" Width="24" Height="24" x:Name="buttonSelectTileProvider" Click="OnToolbarButtonClick" VerticalAlignment="Top">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/select_tile_provider.svg"/>
+                </Button>
+
+                <Separator/>
+                <Button ToolTip="Zoom in" Width="24" Height="24" x:Name="buttonZoomIn" Click="OnToolbarCursorButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/zoom_in.svg"/>
+                </Button>
+                <Button ToolTip="Zoom out" Width="24" Height="24" x:Name="buttonZoomOut" Click="OnToolbarCursorButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/zoom_out.svg"/>
+                </Button>
+                <Button ToolTip="Zoom to layer" Width="24" Height="24" x:Name="buttonZomToLayer" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/zoom_to_layer.svg"/>
+                </Button>
+                <Button ToolTip="Zoom to selected" Width="24" Height="24" x:Name="buttonZomToSelected" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/zoom_selected.svg"/>
+                </Button>
+                <Button ToolTip="Zoom to PH extent" Width="24" Height="24" x:Name="buttonZoomPHExtent" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/full_extent.svg"/>
+                </Button>
+
+                <Button ToolTip="Select from saved extents" Width="24" Height="24" x:Name="buttonSelectFromSavedExtents" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/chose_extents.svg"/>
+                </Button>
+
+                <Button ToolTip="Pan" Width="24" Height="24" x:Name="buttonPan" Click="OnToolbarCursorButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/pan.svg"/>
+                </Button>
+                <Button ToolTip="Previous extent" Width="24" Height="24" x:Name="buttonPreviousExtent" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/previous_extent.svg"/>
+                </Button>
+                <Button ToolTip="Next extent" Width="24" Height="24" x:Name="buttonNextExtent" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/next_extent.svg"/>
+                </Button>
+                <Separator/>
+                <Button ToolTip="Identify" Width="24" Height="24" x:Name="buttonIdentify" Click="OnToolbarCursorButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/identify_info.svg"/>
+                </Button>
+                <Button ToolTip="Select" Width="24" Height="24" x:Name="buttonArrowSelect" Click="OnToolbarCursorButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/arrow.svg"/>
+                </Button>
+                <Button ToolTip="Select by polygon" Width="24" Height="24" x:Name="buttonSelectByPolygon" Click="OnToolbarCursorButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/select_by_polygon.svg"/>
+                </Button>
+                <Button ToolTip="Clear selection" Width="24" Height="24" x:Name="buttonClearSelection" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/clear_selection.svg"/>
+                </Button>
+                <Separator/>
+                <Button ToolTip="Measure" Width="24" Height="24" x:Name="buttonMeasure" Click="OnToolbarCursorButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/measure.svg"/>
+                </Button>
+                <Button ToolTip="Save map state" Width="24" Height="24" x:Name="buttonSaveMapState" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/save_map_state.svg"/>
+                </Button>
+                <Button ToolTip="Attributes" Width="24" Height="24" x:Name="buttonAttributes" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/open_attributes.svg"/>
+                </Button>
+                <Button ToolTip="Select by attributes" Width="24" Height="24" x:Name="buttonSelectByAttribute" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/select_by_attributes.svg"/>
+                </Button>
+                <Button ToolTip="Search" Width="24" Height="24" x:Name="buttonSearch" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/search.svg"/>
+                </Button>
+                <Button ToolTip="Settings" Width="24" Height="24" x:Name="buttonSettings" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/settings.svg"/>
+                </Button>
+                <Separator/>
+                <Button ToolTip="Exit" Width="24" Height="24" x:Name="buttonExit" Click="OnToolbarButtonClick">
+                    <svgc:SvgViewbox Source="/Resources/svg_icons/exit_2.svg"/>
+                </Button>
+            </ToolBar>
+        </StackPanel>
+        <!-- Host for MapWinGIS ActiveX Control -->
+        <!--<WindowsFormsHost x:Name="MapHost" Grid.Row="1"/>-->
+        <Grid x:Name="MapGrid" Grid.Row="1"/>
+
+        <!--<StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
+            <TextBlock x:Name="CoordsPreviewText" VerticalAlignment="Center" Margin="0,0,20,0" FontWeight="Bold"/>
+            <Button Content="OK" Width="50" Margin="0,0,10,0" Click="OkButton_Click" IsDefault="True" Height="25"/>
+            <Button Content="Cancel" Width="50" IsCancel="True" Height="25"/>
+        </StackPanel>-->
+    </Grid>
+</Window>
