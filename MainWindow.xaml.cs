@@ -39,6 +39,7 @@ namespace EarthRangerDatabase
             InitializeComponent();
             Loaded += MainWindow_Loaded;
             Closed += MainWindow_Closed;
+            MapWindowManager.MainWindow = this;
         }
         //public MapInterActionHandler MapInterActionHandler { get; private set; }
 

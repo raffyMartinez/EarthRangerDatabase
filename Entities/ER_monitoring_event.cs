@@ -295,8 +295,9 @@ namespace EarthRangerDatabase.Entities
         public List<ER_EventUpdate> ER_EventUpdates { get; set; } = new List<ER_EventUpdate>();
         public double? TotalCatchAllSpecies { get; set; }
 
-        [ItemsSource(typeof(FishingGroundItemsSource))]
+        //[ItemsSource(typeof(FishingGroundItemsSource))]
         //[Editor(typeof(FishingGroundInputEditor), typeof(FishingGroundInputEditor))]
+        [Editor(typeof(SelectFishingGroundEditor), typeof(SelectFishingGroundEditor))]
         public int TargetLocationID { get; set; }
         public string TargetLocationName { get; set; }
 

@@ -42,7 +42,7 @@ namespace EarthRangerDatabase.Views
                 _hInstance = new MappingWindow(parent);
             }
 
-            
+
             return _hInstance;
         }
 
@@ -127,12 +127,12 @@ namespace EarthRangerDatabase.Views
         public void SetTile(string tileName)
         {
             MapControl.Tiles.Visible = true;
-            if(tileName=="None")
+            if (tileName == "None")
             {
                 MapControl.Tiles.Provider = tkTileProvider.ProviderNone;
                 MapControl.Tiles.Visible = false;
             }
-            else if(tileName == "OpenStreetMap")
+            else if (tileName == "OpenStreetMap")
             {
                 MapControl.Tiles.Provider = tkTileProvider.OpenStreetMap;
             }
@@ -175,6 +175,83 @@ namespace EarthRangerDatabase.Views
                 return tileName;
             }
         }
+
+        public void HighlightLocationOnMap(int locationId)
+        {
+            var ml = MapLayersHandler.get_MapLayerByKey("wps_fg");
+            if (ml == null) return;
+            
+            Shapefile fg_shapefile = ml.LayerObject as Shapefile;
+            //fg_shapefile.SelectionDrawingOptions.FillVisible = false;
+            //fg_shapefile.SelectionDrawingOptions.LineWidth = 2;
+            //fg_shapefile.SelectionDrawingOptions.LineColor = new Utils().ColorByName(tkMapColor.Yellow);
+            // Always clear previous selection first so an unmapped selection doesn't leave stale highlights
+            fg_shapefile.SelectNone();
+            //fg_shapefile.VisibilityExpression = "[ID]= -1";
+
+
+            Entities.FishingGroundCatalogItem match = Database.Globals.FishingGroundViewModel.FishingGroundCatalog.FirstOrDefault(a => a.FishingGroundId == locationId);
+
+            if (match == null || !match.HasShape || match.ShapeIndex < 0 || match.ShapeIndex >= fg_shapefile.NumShapes)
+            {
+                MapControl.Redraw();
+                MessageBox.Show(
+                    $"No matching polygon shape was found in the shapefile layer for Location ID {locationId}.",
+                    "Shape Not Found",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+                return;
+            }
+
+            fg_shapefile.ShapeSelected[match.ShapeIndex] = true;
+            //fg_shapefile.VisibilityExpression = $"[ID] = {match.ShapeIndex}";
+
+
+            // Optional: ensure the layer is visible and zoom/pan to the selected polygon
+            if (ml.Handle  >= 0)
+            {
+                MapControl.set_LayerVisible(ml.Handle, true);
+            }
+
+            MapWinGIS.Shape shp = fg_shapefile.get_Shape(match.ShapeIndex);
+            if (shp != null && shp.Extents != null)
+            {
+                //MapControl.Extents = shp.Extents;
+                PanToMakeShpVisible(fg_shapefile, match.ShapeIndex);
+            }
+
+            MapControl.Redraw();
+        }
+
+        private void PanToMakeShpVisible(Shapefile sf, int shapeIndex)
+        {
+            MapWinGIS.Shape shp = sf.Shape[shapeIndex];
+            Extents shpExt = shp.Extents;
+            Extents mapExt = (Extents)MapControl.Extents;
+
+            // Check if the shape is completely outside the current map view
+            //bool isOutside = shpExt.xMax < mapExt.xMin ||
+            //                 shpExt.xMin > mapExt.xMax ||
+            //                 shpExt.yMax < mapExt.yMin ||
+            //                 shpExt.yMin > mapExt.yMax;
+
+            bool isOutside = shpExt.xMin < mapExt.xMin ||
+                            shpExt.xMax > mapExt.xMax ||
+                            shpExt.yMin < mapExt.yMin ||
+                            shpExt.yMax > mapExt.yMax;
+
+            if (isOutside)
+            {
+                // Calculate the center of the shape
+                double centerX = (shpExt.xMin + shpExt.xMax) / 2.0;
+                double centerY = (shpExt.yMin + shpExt.yMax) / 2.0;
+
+                // Move the map extents to center on the shape while keeping current width/height
+                mapExt.MoveTo(centerX, centerY);
+                MapControl.Extents = mapExt;
+                MapControl.Redraw();
+            }
+        }
         private void InitializeMap()
         {
             System.Windows.Forms.Integration.WindowsFormsHost host = new System.Windows.Forms.Integration.WindowsFormsHost();
@@ -196,7 +273,7 @@ namespace EarthRangerDatabase.Views
             MapControl.Tiles.ProviderId = providerID;
             //MapControl.Tiles.ProviderId = CustomTileProviders.CustomTileProvidersDictionary.FirstOrDefault(x=>x.Value=="Esri World Imagery").Key;
 
-            
+
             if (Database.Globals.NamedExtentViewModel == null)
             {
                 Database.Globals.NamedExtentViewModel = new Entities.NamedExtentViewModel();
@@ -219,7 +296,7 @@ namespace EarthRangerDatabase.Views
                 Database.Globals.FishingGroundViewModel.BuildFishingGroundCatalog(
                     CommonLayersManager.LoadWPSFishingGrounds(),
                     nameField: "FGName",
-                    idField: "ID");
+                    idField: "Index");
             }
 
         }
@@ -360,17 +437,19 @@ namespace EarthRangerDatabase.Views
 
         }
 
-        public bool PickPointForEventLocation { get { return _pickPointForEventLocation; }
-            set 
+        public bool PickPointForEventLocation
+        {
+            get { return _pickPointForEventLocation; }
+            set
             {
                 _pickPointForEventLocation = value;
                 MapInterActionHandler.PickPointLocation = _pickPointForEventLocation;
-                if(_pickPointForEventLocation)
+                if (_pickPointForEventLocation)
                 {
                     MapControl.CursorMode = tkCursorMode.cmSelection;
                     MapControl.MapCursor = tkCursor.crsrCross;
                 }
-            } 
+            }
         }
         public void AddCommonlyUsedLayer(string layer)
         {
@@ -502,17 +581,17 @@ namespace EarthRangerDatabase.Views
                     MapControl.Measuring.AngleFormat = tkAngleFormat.afDegrees;
                     MapControl.Measuring.AnglePrecision = 2;
                     break;
-                //case "buttonSelectFromSavedExtents":
-                //    _cursorMode = tkCursorMode.cmSelection;
-                //    cursor = tkCursor.crsrCross;
-                //    ShowExtentsList();
-                //    break;
+                    //case "buttonSelectFromSavedExtents":
+                    //    _cursorMode = tkCursorMode.cmSelection;
+                    //    cursor = tkCursor.crsrCross;
+                    //    ShowExtentsList();
+                    //    break;
             }
             MapControl.CursorMode = _cursorMode;
             MapControl.MapCursor = cursor;
         }
 
-        private  void MapInterActionHandler_PointPicked(LayerEventArg e)
+        private void MapInterActionHandler_PointPicked(LayerEventArg e)
         {
             if (MapInterActionHandler.IdentifyUnderCursor)
             {

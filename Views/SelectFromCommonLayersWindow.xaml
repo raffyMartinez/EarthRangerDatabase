@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EarthRangerDatabase.Views"
         mc:Ignorable="d"
-        Title="Select layers" Height="292.157" Width="353.922">
+        Title="Select layers" Height="319.074" Width="353.922">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>

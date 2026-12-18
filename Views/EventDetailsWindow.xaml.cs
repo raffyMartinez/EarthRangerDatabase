@@ -14,6 +14,7 @@ using System.Windows.Shapes;
 using Xceed.Wpf.Toolkit.PropertyGrid;
 using EarthRangerDatabase.Database;
 using EarthRangerDatabase.Entities;
+using EarthRangerDatabase.Mapping;
 
 
 namespace EarthRangerDatabase.Views
@@ -44,6 +45,11 @@ namespace EarthRangerDatabase.Views
 
             eventPropertyGrid.PreparePropertyItem += OnGridPreparePropertyItem;
             propertyGridSelectedEvent.PreparePropertyItem += OnGridPreparePropertyItem;
+
+            if(Mapping.MapWindowManager.MappingWindow==null)
+            {
+                Mapping.MapWindowManager.MappingWindow = Mapping.MapWindowManager.OpenMapWindow(Mapping.MapWindowManager.MainWindow);
+            }
 
 
         }
@@ -99,7 +105,9 @@ namespace EarthRangerDatabase.Views
 
                     break;
                 case "TargetLocationID":
-                    UpdatePropertyVisibility(PropertyItemFromPropertyName(pg, "OtherTargetLocationName"), ((ER_monitoring_event)pg.SelectedObject).TargetLocationID == 0);
+                    //UpdatePropertyVisibility(PropertyItemFromPropertyName(pg, "OtherTargetLocationName"), ((ER_monitoring_event)pg.SelectedObject).TargetLocationID == 0);
+                    MapWindowManager.MappingWindow.BringIntoView();
+                    MapWindowManager.MappingWindow.HighlightLocationOnMap(((ER_monitoring_event)pg.SelectedObject).TargetLocationID );
                     break;
             }
         }
@@ -352,7 +360,7 @@ namespace EarthRangerDatabase.Views
                     if (erm.TargetReturnDate != null)
                     {
                         DateTime sc_date = DateTime.Now;
-                        var scd = Globals.SelectedCellFromDataGrid;
+                        var scd = Database.Globals.SelectedCellFromDataGrid;
                         switch (scd.Context)
                         {
                             case "calendar":
@@ -512,21 +520,21 @@ namespace EarthRangerDatabase.Views
                         if (columnHeader == "iuufevents")
                         {
 
-                            Globals.ER_monitoring_event_VM.GetIUUCountByDateByOrganization(_selectedCellFromDataGrid.RowHeader, ((DateTime)_selectedCellFromDataGrid.SelectedDate).Date, out patrol_infos);
+                           Database.Globals.ER_monitoring_event_VM.GetIUUCountByDateByOrganization(_selectedCellFromDataGrid.RowHeader, ((DateTime)_selectedCellFromDataGrid.SelectedDate).Date, out patrol_infos);
                         }
                         else if (columnHeader == "malignevents")
                         {
-                            Globals.ER_monitoring_event_VM.GetMalignActivitiesCountByDateByOrganization(_selectedCellFromDataGrid.RowHeader, ((DateTime)_selectedCellFromDataGrid.SelectedDate).Date, out patrol_infos);
+                            Database.Globals.ER_monitoring_event_VM.GetMalignActivitiesCountByDateByOrganization(_selectedCellFromDataGrid.RowHeader, ((DateTime)_selectedCellFromDataGrid.SelectedDate).Date, out patrol_infos);
                         }
                         else
                         {
-                            patrol_infos = Globals.ER_monitoring_event_VM.GetPatrolInfoFromFisherOrgSummary(_selectedCellFromDataGrid.RowHeader, _selectedCellFromDataGrid.ColumnHeader, (DateTime)_selectedCellFromDataGrid.SelectedDate);
+                            patrol_infos = Database.Globals.ER_monitoring_event_VM.GetPatrolInfoFromFisherOrgSummary(_selectedCellFromDataGrid.RowHeader, _selectedCellFromDataGrid.ColumnHeader, (DateTime)_selectedCellFromDataGrid.SelectedDate);
                         }
 
                     }
                     else if (_selectedCellFromDataGrid.RowHeader == "Trip info")
                     {
-                        patrol_infos = Globals.ER_monitoring_event_VM.GetPatrolInfoFromCalendarDay();
+                        patrol_infos = Database.Globals.ER_monitoring_event_VM.GetPatrolInfoFromCalendarDay();
                     }
                     else
                     {
@@ -576,7 +584,7 @@ namespace EarthRangerDatabase.Views
 
                     if (patrol_infos.Count == 0)
                     {
-                        var unattachedEvents = Globals.ER_monitoring_event_VM.GetUnattachedEventsFromCalendar();
+                        var unattachedEvents = Database.Globals.ER_monitoring_event_VM.GetUnattachedEventsFromCalendar();
                         foreach (var item in unattachedEvents)
                         {
                             TreeViewItem tviUnlinkedEvent = new TreeViewItem
@@ -598,7 +606,7 @@ namespace EarthRangerDatabase.Views
                     else
                     {
                         //Visibility = Visibility.Collapsed;
-                        MessageBox.Show("No patrol info events for this date", Globals.MessageBoxCaption, MessageBoxButton.OK, MessageBoxImage.Information);
+                        MessageBox.Show("No patrol info events for this date", Database.Globals.MessageBoxCaption, MessageBoxButton.OK, MessageBoxImage.Information);
                         //Owner.Focus();
                         //Close();
                     }
@@ -860,7 +868,7 @@ namespace EarthRangerDatabase.Views
                     {
                         MessageBox.Show(
                             "Record deleted from database",
-                            Globals.MessageBoxCaption,
+                            Database.Globals.MessageBoxCaption,
                             MessageBoxButton.OK,
                             MessageBoxImage.Information
                             );

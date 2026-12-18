@@ -36,6 +36,9 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>garmin_inreach.ico</ApplicationIcon>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="AxInterop.MapWinGIS, Version=4.9.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -263,6 +266,7 @@
     <Compile Include="Views\SelectedGridRowsSummaryWindow.xaml.cs">
       <DependentUpon>SelectedGridRowsSummaryWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\SelectFishingGroundEditor.cs" />
     <Compile Include="Views\SelectFromCommonLayersWindow.xaml.cs">
       <DependentUpon>SelectFromCommonLayersWindow.xaml</DependentUpon>
     </Compile>
@@ -533,6 +537,8 @@
     <Resource Include="Resources\svg_icons\calendar.svg" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Resources\ico\garmin_inreach.ico" />
+    <Resource Include="garmin_inreach.ico" />
     <Content Include="Resources\svg_icons\map_icon.svg" />
     <Resource Include="Resources\svg_icons\select_tile_provider.svg" />
   </ItemGroup>

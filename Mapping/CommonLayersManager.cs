@@ -42,7 +42,25 @@ namespace EarthRangerDatabase.Mapping
                     {
                         if( MapLayersHandler.FileOpenHandler(files[0], "WPS fishing grounds", layerkey: "wps_fg", isVisible: false).success)
                         {
-                            return MapLayersHandler.get_MapLayerByKey("wps_fg").LayerObject as Shapefile;
+                            var sf = MapLayersHandler.get_MapLayerByKey("wps_fg").LayerObject as Shapefile;
+                            sf.Labels.Generate("[FGName]", tkLabelPositioning.lpCentroid, false);
+                            sf.Labels.FontName = "Arial";
+                            sf.Labels.FontSize = 10;
+                            sf.Labels.FontColor = 0; // RGB integer (0 = Black)
+                            sf.Labels.HaloVisible = true; // Adds a halo for readability
+                            sf.Labels.FrameVisible = false;
+
+                            sf.DefaultDrawingOptions.FillVisible = false;
+                            sf.DefaultDrawingOptions.LineVisible = true;
+
+                            sf.SelectionAppearance = tkSelectionAppearance.saDrawingOptions;
+                            sf.SelectionDrawingOptions.FillVisible = false;
+                            sf.SelectionDrawingOptions.LineColor = new Utils().ColorByName(tkMapColor.Yellow);
+                            sf.SelectionDrawingOptions.LineWidth = 2;
+
+                            // 5. Make sure labels are visible and redraw the map
+                            sf.Labels.Visible = true;
+                            return sf;
                         }
                         
                     }

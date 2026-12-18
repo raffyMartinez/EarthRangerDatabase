@@ -77,7 +77,7 @@ namespace EarthRangerDatabase.Entities
                         result.Add(new FishingGroundCatalogItem
                         {
                             FishingGroundId = fg.FishingGroundID,
-                            FishingGroundName= $"Location {fg.FishingGroundID} (No shape in layer)",
+                            FishingGroundName= $"{fg.FishingGroundName} (No shape in layer)",
                             HasShape = false,
                             ShapeIndex = -1
                         });
@@ -87,6 +87,7 @@ namespace EarthRangerDatabase.Entities
             
 
             
+            result.Sort((x,y)=>string.Compare(x.FishingGroundName, y.FishingGroundName, StringComparison.OrdinalIgnoreCase));
             FishingGroundCatalog = result;
             return result;
         }

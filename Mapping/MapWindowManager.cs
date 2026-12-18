@@ -84,6 +84,8 @@ namespace EarthRangerDatabase.Mapping
         }
         public static Window OwnerWindow { get; set; }
 
+        public static Window MainWindow { get; set; }
+
         public static string MapTitle { get; set; }
 
         private static void MapWindowForm_Closing(object sender, System.ComponentModel.CancelEventArgs e)
@@ -92,7 +94,7 @@ namespace EarthRangerDatabase.Mapping
             MappingWindow = null;
 
         }
-        public static MappingWindow OpenMapWindow(Window ownerWindow, bool pickEventLocationPoint = false)
+        public static MappingWindow OpenMapWindow(Window ownerWindow, bool pickEventLocationPoint = false, bool hidden=false)
         {
 
             OwnerWindow = ownerWindow;
@@ -117,8 +119,10 @@ namespace EarthRangerDatabase.Mapping
                 //{
 
                 //}
-
-                MappingWindow.Show();
+                if (!hidden)
+                {
+                    MappingWindow.Show();
+                }
 
                 MapLayersHandler = MappingWindow.MapLayersHandler;
                 //MapInterActionHandler = MappingWindow.MapInterActionHandler;
