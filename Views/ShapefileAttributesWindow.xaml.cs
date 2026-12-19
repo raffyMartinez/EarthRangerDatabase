@@ -183,8 +183,14 @@ namespace EarthRangerDatabase.Views
                 _gridWaslClicked = true;
             }
         }
-
         private void OnDataGridSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGridAttributes.SelectedItems.Count >= 1)
+            {
+
+            }
+        }
+        private void OnDataGridSelectionChangedEx(object sender, SelectionChangedEventArgs e)
         {
             if (dataGridAttributes.SelectedItems.Count >= 1)
             {

@@ -149,7 +149,7 @@ namespace EarthRangerDatabase.Mapping
             feedBack = "Folder for WPS fishing grounds not found";
             return false;
         }
-        public static bool AddSCSFeatures(out string feedBack, bool isVisible, bool isLabelled = false)
+        public static bool AddSCSFeatures(out string feedBack, bool isVisible, bool isLabeled = false)
         {
             if (Directory.Exists($@"{LayersFolder}\scs features"))
             {
@@ -158,7 +158,7 @@ namespace EarthRangerDatabase.Mapping
                     if (files.Length >= 0)
                     {
                         var result = MapLayersHandler.FileOpenHandler(files[0], "South China Sea features", layerkey: "scs_features", isVisible: isVisible);
-                        if (isLabelled)
+                        if (isLabeled)
                         {
                             MapWinGIS.Shapefile sf = (Shapefile)MapLayersHandler.CurrentMapLayer.LayerObject;
                             sf.Labels.Generate("[ph_name]", tkLabelPositioning.lpCentroid, false);
@@ -209,6 +209,49 @@ namespace EarthRangerDatabase.Mapping
         //public static bool AddLGUPoblacion(out string feedback, bool isVisible)
         //{
         //}
+
+            public static bool AddLGUPoblacion(out string feedback, bool isVisible,bool isLabeled = false)
+        {
+            if(Directory.Exists($@"{LayersFolder}\municipal_pt"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\municipal_pt", "*.shp");
+                if (files.Length > 0)
+                {
+                    var result = MapLayersHandler.FileOpenHandler(files[0], "LGU poblacion", layerkey: "lgu_poblacion", isVisible: isVisible);
+                    Shapefile sf = (Shapefile)MapLayersHandler.CurrentMapLayer.LayerObject;
+                    sf.DefaultDrawingOptions.PointShape = tkPointShapeType.ptShapeCircle;
+                    sf.DefaultDrawingOptions.PointSize = 7;
+                    sf.DefaultDrawingOptions.FillColor = new Utils().ColorByName(tkMapColor.Chartreuse);
+                    sf.DefaultDrawingOptions.LineVisible = false;
+
+                    if (isLabeled)
+                    {
+                        sf.Labels.Generate("[MUNICIPALI]", tkLabelPositioning.lpCentroid, false);
+                        sf.Labels.FontName = "Arial";
+                        sf.Labels.FontSize = 8;
+                        sf.Labels.FontBold = true;
+                        sf.Labels.FontColor = 0; // RGB integer (0 = Black)
+                        sf.Labels.HaloVisible = true; // Adds a halo for readability
+                        sf.Labels.FrameVisible = false;
+
+                        // 5. Make sure labels are visible and redraw the map
+                        sf.Labels.Visible = true;
+
+                    }
+                    feedback = result.errMsg;
+                    return result.success;
+                }
+                else
+                {
+                    feedback = "File not found";
+                    return false;
+                }
+            }
+            feedback = "Folder of reef area not found";
+            return false;
+
+
+        }
             public static bool AddReefArea(out string feedback, bool isVisible)
         {
             if (Directory.Exists($@"{LayersFolder}\reef area"))

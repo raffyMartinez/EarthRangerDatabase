@@ -180,11 +180,9 @@ namespace EarthRangerDatabase.Views
         {
             var ml = MapLayersHandler.get_MapLayerByKey("wps_fg");
             if (ml == null) return;
-            
+
             Shapefile fg_shapefile = ml.LayerObject as Shapefile;
-            //fg_shapefile.SelectionDrawingOptions.FillVisible = false;
-            //fg_shapefile.SelectionDrawingOptions.LineWidth = 2;
-            //fg_shapefile.SelectionDrawingOptions.LineColor = new Utils().ColorByName(tkMapColor.Yellow);
+
             // Always clear previous selection first so an unmapped selection doesn't leave stale highlights
             //fg_shapefile.SelectNone();
             fg_shapefile.VisibilityExpression = "[Index]= -1";
@@ -198,20 +196,20 @@ namespace EarthRangerDatabase.Views
                 {
                     MapControl.Redraw();
                     MessageBox.Show(
-                        $"No matching polygon shape was found in the shapefile layer for Location ID {locationId}.",
-                        "Shape Not Found",
+                        $"Shape not found. \r\n\r\n No matching polygon shape was found in the shapefile layer for Location ID {locationId}.",
+                        Database.Globals.MessageBoxCaption,
                         MessageBoxButton.OK,
-                        MessageBoxImage.Warning);
+                        MessageBoxImage.Information);
                     return;
                 }
             }
 
             //fg_shapefile.ShapeSelected[match.ShapeIndex] = true;
-            fg_shapefile.VisibilityExpression = $"[Index] = {match.ShapeIndex+1}";
+            fg_shapefile.VisibilityExpression = $"[Index] = {match.ShapeIndex + 1}";
 
 
-            // Optional: ensure the layer is visible and zoom/pan to the selected polygon
-            if (ml.Handle  >= 0)
+
+            if (ml.Handle >= 0)
             {
                 MapControl.set_LayerVisible(ml.Handle, true);
             }
@@ -219,7 +217,6 @@ namespace EarthRangerDatabase.Views
             MapWinGIS.Shape shp = fg_shapefile.get_Shape(match.ShapeIndex);
             if (shp != null && shp.Extents != null)
             {
-                //MapControl.Extents = shp.Extents;
                 PanToMakeShpVisible(fg_shapefile, match.ShapeIndex);
             }
 
@@ -231,12 +228,6 @@ namespace EarthRangerDatabase.Views
             MapWinGIS.Shape shp = sf.Shape[shapeIndex];
             Extents shpExt = shp.Extents;
             Extents mapExt = (Extents)MapControl.Extents;
-
-            // Check if the shape is completely outside the current map view
-            //bool isOutside = shpExt.xMax < mapExt.xMin ||
-            //                 shpExt.xMin > mapExt.xMax ||
-            //                 shpExt.yMax < mapExt.yMin ||
-            //                 shpExt.yMin > mapExt.yMax;
 
             bool isOutside = shpExt.xMin < mapExt.xMin ||
                             shpExt.xMax > mapExt.xMax ||
@@ -252,7 +243,6 @@ namespace EarthRangerDatabase.Views
                 // Move the map extents to center on the shape while keeping current width/height
                 mapExt.MoveTo(centerX, centerY);
                 MapControl.Extents = mapExt;
-                MapControl.Redraw();
             }
         }
         private void InitializeMap()
@@ -327,8 +317,10 @@ namespace EarthRangerDatabase.Views
                 case "buttonSettings":
                 case "buttonSelectByAttribute":
                 case "buttonSearch":
-                case "buttonClearSelection":
                     toBeImplemented = true;
+                    break;
+                case "buttonClearSelection":
+                    MapLayersHandler.ClearAllSelections();
                     break;
                 case "buttonSelectTileProvider":
                     SelectTilesWindow stw = new SelectTilesWindow();
@@ -389,6 +381,16 @@ namespace EarthRangerDatabase.Views
                     Close();
                     break;
                 case "buttonAttributes":
+                    Shapefile sf = MapLayersHandler.CurrentMapLayer.LayerObject as Shapefile;
+                    if (sf == null) return;
+
+                    var attrWindow = new AttributeTableWindow(MapControl, sf, MapLayersHandler.CurrentMapLayer.Handle)
+                    {
+                        Owner = this
+                    };
+                    attrWindow.Show();
+                    break;
+                case "buttonAttributesEx":
                     if (MapLayersHandler.CurrentMapLayer != null)
                     {
                         ShapefileAttributesWindow sfw = ShapefileAttributesWindow.GetInstance(MapInterActionHandler);
@@ -488,7 +490,7 @@ namespace EarthRangerDatabase.Views
                     toBeImplemented = true;
                     break;
                 case "lgu poblacion":
-                    toBeImplemented = true;
+                    success = CommonLayersManager.AddLGUPoblacion(out feedfBack, true, true);
                     break;
                 case "depth contours":
                     toBeImplemented = true;

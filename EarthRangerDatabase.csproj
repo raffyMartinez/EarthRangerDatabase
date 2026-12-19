@@ -222,6 +222,9 @@
     <Compile Include="Mapping\MapWindowManager.cs" />
     <Compile Include="Mapping\ShapefileAttributeTableManager.cs" />
     <Compile Include="Mapping\ShapefileFieldSummary.cs" />
+    <Compile Include="Views\AttributeTableWindow.xaml.cs">
+      <DependentUpon>AttributeTableWindow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\FishingGroundInputEditor.cs" />
     <Compile Include="Views\FishingGroundSelectControl.xaml.cs">
       <DependentUpon>FishingGroundSelectControl.xaml</DependentUpon>
@@ -308,6 +311,10 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Views\AttributeTableWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\FishingGroundSelectControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

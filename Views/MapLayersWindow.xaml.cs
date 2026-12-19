@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 using EarthRangerDatabase.Mapping;
 using EarthRangerDatabase.Database;
-
+using Microsoft.Win32;
 
 namespace EarthRangerDatabase.Views
 {
@@ -464,7 +464,44 @@ namespace EarthRangerDatabase.Views
 
         private void OnToolbarButtonClick(object sender, RoutedEventArgs e)
         {
+            switch(((Button)sender).Name)
+            {
+                case "buttonAddLayer":
+                    OpenFileDialog ofd = new OpenFileDialog();
+                    ofd.Title = "Open shapefile";
+                    ofd.Filter = "Shapefile (*.shp)|*.shp";
+                    ofd.DefaultExt = "*.shp";
+                    bool? dr = ofd.ShowDialog();
+                    if ((bool)dr &&
+                        ofd.FileName.Length > 0 &&
+                        System.IO.File.Exists(ofd.FileName))
+                    {
+                        string feedBack;
+                        if (!MapWindowManager.AddShapefileLayer(ofd.FileName, out feedBack))
+                        {
+                            MessageBox.Show(feedBack, Database.Globals.MessageBoxCaption,
+                                MessageBoxButton.OK, MessageBoxImage.Information);
+                        }
+                    }
+                    break;
+                case "buttonRemoveLayer":
+                    if (MapLayersHandler.CurrentMapLayer != null)
+                    {
+                        MapLayersHandler.RemoveLayer(MapLayersHandler.CurrentMapLayer.Handle);
+                    }
+                    break;
+                case "buttonLayerAttrib":
+                   MapWinGIS.Shapefile sf = MapLayersHandler.CurrentMapLayer.LayerObject as MapWinGIS.Shapefile;
+                    if (sf == null) return;
 
+                    var attrWindow = new AttributeTableWindow(MapLayersHandler.MapControl, sf, MapLayersHandler.CurrentMapLayer.Handle)
+                    {
+                        Owner = this
+                    };
+                    attrWindow.Show();
+                    break;
+            }
+            
         }
 
         private void OnMenuCheckChange(object sender, RoutedEventArgs e)
