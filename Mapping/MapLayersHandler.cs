@@ -955,7 +955,15 @@ namespace EarthRangerDatabase.Mapping
         /// </summary>
         /// <param name="fileName"></param>
         /// <returns></returns>
-        public (bool success, string errMsg) FileOpenHandler(string fileName, string layerName = "", bool reproject = false, string layerkey = "", bool layerAtBottom = false, bool isVisible = true)
+        public (bool success, string errMsg) FileOpenHandler(
+            string fileName, 
+            string layerName = "", 
+            bool reproject = false, 
+            string layerkey = "", 
+            bool layerAtBottom = false, 
+            bool isVisible = true,
+            bool showInLayersUI=true
+            )
         {
             _layerKey = layerkey;
             LayerFromFileOpenIsGrid = false;
@@ -1000,7 +1008,12 @@ namespace EarthRangerDatabase.Mapping
 
                                 
                             }
-                            if (AddLayer(shapefile, layerName, layerKey: layerkey, isVisible: isVisible) < 0)
+                            if (AddLayer(
+                                sf: shapefile, 
+                                layerName: layerName, 
+                                layerKey: layerkey, 
+                                isVisible: isVisible, 
+                                showInLayersUI: showInLayersUI) < 0)
                             {
                                 success = false;
                                 errMsg = "Failed to add layer to map";
@@ -1079,17 +1092,17 @@ namespace EarthRangerDatabase.Mapping
         /// </summary>
         /// <param name="layerHandle"></param>
         /// <param name="layerName"></param>
-        /// <param name="Visible"></param>
+        /// <param name="isVisible"></param>
         /// <param name="ShowInLayerUI"></param>
         /// <param name="gp"></param>
         /// <param name="layerType"></param>
         /// <param name="fileName"></param>
         /// <returns></returns>
-        private MapLayer SetMapLayer(int layerHandle, string layerName, bool Visible,
+        private MapLayer SetMapLayer(int layerHandle, string layerName, bool isVisible,
                                 bool ShowInLayerUI, GeoProjection gp,
                                 string layerType = "ShapefileClass", string fileName = "")
         {
-            var mapLayer = new MapLayer(layerHandle, layerName, Visible, ShowInLayerUI, this);
+            var mapLayer = new MapLayer(layerHandle, layerName, isVisible, ShowInLayerUI, this);
             mapLayer.LayerType = layerType;
             mapLayer.FileName = _axmap.get_LayerFilename(layerHandle);
             if (mapLayer.FileName.Length == 0)
@@ -1180,7 +1193,14 @@ namespace EarthRangerDatabase.Mapping
                 }
                 _axmap.set_LayerName(h, layerName);
                 _axmap.set_LayerKey(h, layerKey);
-                _currentMapLayer = SetMapLayer(h, layerName, isVisible, true, sf.GeoProjection, "ShapefileClass", sf.Filename);
+                _currentMapLayer = SetMapLayer(
+                   layerHandle: h,
+                   layerName: layerName, 
+                   isVisible: isVisible, 
+                   ShowInLayerUI: showInLayersUI, 
+                   gp:sf.GeoProjection,
+                   layerType: "ShapefileClass", 
+                   fileName: sf.Filename);
                 _currentMapLayer.LayerKey = layerKey;
                 _currentMapLayer.MappingMode = mappingMode;
                 _currentMapLayer.VisibleInLayersUI = showInLayersUI;

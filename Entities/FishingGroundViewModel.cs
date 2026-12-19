@@ -72,7 +72,7 @@ namespace EarthRangerDatabase.Entities
 
                 foreach (var fg in FishingGroundCollection)
                 {
-                    if (!seenIds.Contains(fg.FishingGroundID))
+                    if (fg.FishingGroundID!=0 && !seenIds.Contains(fg.FishingGroundID))
                     {
                         result.Add(new FishingGroundCatalogItem
                         {
@@ -88,6 +88,16 @@ namespace EarthRangerDatabase.Entities
 
             
             result.Sort((x,y)=>string.Compare(x.FishingGroundName, y.FishingGroundName, StringComparison.OrdinalIgnoreCase));
+
+            FishingGroundCatalogItem fgci = new FishingGroundCatalogItem
+            {
+                FishingGroundId=0,
+                FishingGroundName="OTHER",
+                HasShape=false,
+                ShapeIndex=-1
+            };
+            result.Insert(0, fgci);
+
             FishingGroundCatalog = result;
             return result;
         }

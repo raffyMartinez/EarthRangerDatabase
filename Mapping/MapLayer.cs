@@ -46,6 +46,24 @@ namespace EarthRangerDatabase.Mapping
     /// </summary>
     public class MapLayer : IDisposable
     {
+        //public event PropertyChangedEventHandler PropertyChanged;
+        public event Action<bool> VisibibilityInLayersUIStateChanged;
+
+
+        private bool _visibleInLayersUI;
+        public bool VisibleInLayersUI { 
+            get { return _visibleInLayersUI; } 
+            set {
+                if (_visibleInLayersUI != value)
+                {
+                    _visibleInLayersUI = value;
+                    VisibibilityInLayersUIStateChanged?.Invoke(_visibleInLayersUI);
+                }
+
+            } 
+        }
+
+
         public override string ToString()
         {
             return $"{Name} ({LayerType})";
@@ -58,7 +76,7 @@ namespace EarthRangerDatabase.Mapping
         public string LayerKey { get; set; }
         public string Name { get; set; }
         public bool Visible { get; set; }
-        public bool VisibleInLayersUI { get; set; }
+
 
         public bool IsCommonlyUsedLayer { get; set; }
 

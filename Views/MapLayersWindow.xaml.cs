@@ -155,7 +155,8 @@ namespace EarthRangerDatabase.Views
                 ly.LayerImageInLegend = MapLayersHandler.LayerSymbol(ly);
             }
 
-            dataGridLayers.DataContext = mlvm.MapLayerCollection;
+            //dataGridLayers.DataContext = mlvm.MapLayerCollection;
+            dataGridLayers.DataContext = mlvm.LayersVisibleInLegend;
             try
             {
                 dataGridLayers.Items.Refresh();
@@ -170,7 +171,8 @@ namespace EarthRangerDatabase.Views
         {
             //dataGridLayers.DataContext = MapWindowManager.MapLayersViewModel.MapLayerCollection.Where(T => T.VisibleInLayersUI == true).ToList(); ;
             //dataGridLayers.DataContext = MapWindowManager.MapLayersViewModel.MapLayerCollection;
-            dataGridLayers.DataContext = MapWindowManager.MapLayersViewModel.GetLayerUIVisibleLayers().ToList();
+            //dataGridLayers.DataContext = MapWindowManager.MapLayersViewModel.GetLayerUIVisibleLayers().ToList();
+            dataGridLayers.DataContext = MapWindowManager.MapLayersViewModel.LayersVisibleInLegend;
             dataGridLayers.Items.Refresh();
             //dataGridLayers.ItemsSource = MapWindowManager.MapLayersViewModel.GetLayerUIVisibleLayers().ToList();
 

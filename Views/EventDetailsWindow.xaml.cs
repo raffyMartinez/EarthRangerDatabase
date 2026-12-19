@@ -106,6 +106,10 @@ namespace EarthRangerDatabase.Views
                     break;
                 case "TargetLocationID":
                     //UpdatePropertyVisibility(PropertyItemFromPropertyName(pg, "OtherTargetLocationName"), ((ER_monitoring_event)pg.SelectedObject).TargetLocationID == 0);
+                    if(MapWindowManager.MappingWindow==null)
+                    {
+                        MapWindowManager.OpenMapWindow(Owner);
+                    }
                     MapWindowManager.MappingWindow.BringIntoView();
                     MapWindowManager.MappingWindow.HighlightLocationOnMap(((ER_monitoring_event)pg.SelectedObject).TargetLocationID );
                     break;

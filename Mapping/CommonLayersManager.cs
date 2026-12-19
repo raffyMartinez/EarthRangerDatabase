@@ -40,9 +40,16 @@ namespace EarthRangerDatabase.Mapping
                 {
                     if (files.Length >= 0)
                     {
-                        if( MapLayersHandler.FileOpenHandler(files[0], "WPS fishing grounds", layerkey: "wps_fg", isVisible: false).success)
+                        if( MapLayersHandler.FileOpenHandler(
+                            fileName: files[0],
+                            layerName: "WPS fishing grounds", 
+                            layerkey: "wps_fg", 
+                            isVisible: false,
+                            showInLayersUI:false
+                            ).success)
                         {
-                            var sf = MapLayersHandler.get_MapLayerByKey("wps_fg").LayerObject as Shapefile;
+                            var ml = MapLayersHandler.get_MapLayerByKey("wps_fg");
+                            var sf = ml.LayerObject as Shapefile;
                             sf.Labels.Generate("[FGName]", tkLabelPositioning.lpCentroid, false);
                             sf.Labels.FontName = "Arial";
                             sf.Labels.FontSize = 10;

@@ -21,7 +21,13 @@ namespace EarthRangerDatabase.Mapping
         public event CurrentLayerHandler CurrentLayer;
 
 
-
+        public List<MapLayer>LayersVisibleInLegend
+        {
+            get
+            {
+                return MapLayerCollection.Where(t => t.VisibleInLayersUI == true).ToList();
+            }
+        }
         public ObservableCollection<MapLayer> MapLayerCollection { get; set; }
         void IDropTarget.DragOver(IDropInfo dropInfo)
         {

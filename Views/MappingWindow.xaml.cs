@@ -186,25 +186,28 @@ namespace EarthRangerDatabase.Views
             //fg_shapefile.SelectionDrawingOptions.LineWidth = 2;
             //fg_shapefile.SelectionDrawingOptions.LineColor = new Utils().ColorByName(tkMapColor.Yellow);
             // Always clear previous selection first so an unmapped selection doesn't leave stale highlights
-            fg_shapefile.SelectNone();
-            //fg_shapefile.VisibilityExpression = "[ID]= -1";
+            //fg_shapefile.SelectNone();
+            fg_shapefile.VisibilityExpression = "[Index]= -1";
 
 
             Entities.FishingGroundCatalogItem match = Database.Globals.FishingGroundViewModel.FishingGroundCatalog.FirstOrDefault(a => a.FishingGroundId == locationId);
 
             if (match == null || !match.HasShape || match.ShapeIndex < 0 || match.ShapeIndex >= fg_shapefile.NumShapes)
             {
-                MapControl.Redraw();
-                MessageBox.Show(
-                    $"No matching polygon shape was found in the shapefile layer for Location ID {locationId}.",
-                    "Shape Not Found",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Warning);
-                return;
+                if (locationId != 0) //when OTHER is selected as fishing ground name (when name is not in the combo dropdown)
+                {
+                    MapControl.Redraw();
+                    MessageBox.Show(
+                        $"No matching polygon shape was found in the shapefile layer for Location ID {locationId}.",
+                        "Shape Not Found",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Warning);
+                    return;
+                }
             }
 
-            fg_shapefile.ShapeSelected[match.ShapeIndex] = true;
-            //fg_shapefile.VisibilityExpression = $"[ID] = {match.ShapeIndex}";
+            //fg_shapefile.ShapeSelected[match.ShapeIndex] = true;
+            fg_shapefile.VisibilityExpression = $"[Index] = {match.ShapeIndex+1}";
 
 
             // Optional: ensure the layer is visible and zoom/pan to the selected polygon
