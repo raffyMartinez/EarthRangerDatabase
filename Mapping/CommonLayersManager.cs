@@ -220,9 +220,10 @@ namespace EarthRangerDatabase.Mapping
                     var result = MapLayersHandler.FileOpenHandler(files[0], "LGU poblacion", layerkey: "lgu_poblacion", isVisible: isVisible);
                     Shapefile sf = (Shapefile)MapLayersHandler.CurrentMapLayer.LayerObject;
                     sf.DefaultDrawingOptions.PointShape = tkPointShapeType.ptShapeCircle;
-                    sf.DefaultDrawingOptions.PointSize = 7;
+                    sf.DefaultDrawingOptions.PointSize = 4;
                     sf.DefaultDrawingOptions.FillColor = new Utils().ColorByName(tkMapColor.Chartreuse);
-                    sf.DefaultDrawingOptions.LineVisible = false;
+                    sf.DefaultDrawingOptions.LineVisible = true;
+                    sf.DefaultDrawingOptions.LineColor = new Utils().ColorByName(tkMapColor.White);
 
                     if (isLabeled)
                     {

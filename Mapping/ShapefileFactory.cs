@@ -23,6 +23,8 @@ namespace EarthRangerDatabase.Mapping
             useSinceOneWeek,
             useSinceTwoWeeks,
             useOneMonth,
+            useSpecificDay,
+            useSpecificMonth
         }
 
 
@@ -36,7 +38,10 @@ namespace EarthRangerDatabase.Mapping
             return PatrolInfoPointsSF();
         }
 
-
+        public static Shapefile MapEventPoints(string event_type, DateSpanToUse dateToUse)
+        {
+            return new Shapefile();
+        }
         public static Shapefile WhoIsAtSeaSinceYesterday()
         {
             _dateSpanToUse = DateSpanToUse.useSinceYesterday;

@@ -220,8 +220,11 @@
     <Compile Include="Mapping\MapLayersViewModel.cs" />
     <Compile Include="Mapping\MapLegendManager.cs" />
     <Compile Include="Mapping\MapWindowManager.cs" />
+    <Compile Include="Mapping\RandomPointGenerator.cs" />
     <Compile Include="Mapping\ShapefileAttributeTableManager.cs" />
     <Compile Include="Mapping\ShapefileFieldSummary.cs" />
+    <Compile Include="Utilities\FishingGroundMatcher.cs" />
+    <Compile Include="Utilities\StringMatcher.cs" />
     <Compile Include="Views\AttributeTableWindow.xaml.cs">
       <DependentUpon>AttributeTableWindow.xaml</DependentUpon>
     </Compile>
