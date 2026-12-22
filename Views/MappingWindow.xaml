@@ -101,7 +101,7 @@
                 <Button ToolTip="Attributes" Width="24" Height="24" x:Name="buttonAttributes" Click="OnToolbarButtonClick">
                     <svgc:SvgViewbox Source="/Resources/svg_icons/open_attributes.svg"/>
                 </Button>
-                <Button ToolTip="Select by attributes" Width="24" Height="24" x:Name="buttonSelectByAttribute" Click="OnToolbarButtonClick">
+                <Button ToolTip="Filter visible features" Width="24" Height="24" x:Name="buttonFilterVisibility" Click="OnToolbarButtonClick">
                     <svgc:SvgViewbox Source="/Resources/svg_icons/select_by_attributes.svg"/>
                 </Button>
                 <Button ToolTip="Search" Width="24" Height="24" x:Name="buttonSearch" Click="OnToolbarButtonClick">

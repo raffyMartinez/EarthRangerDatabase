@@ -315,7 +315,7 @@ namespace EarthRangerDatabase.Views
 
                 case "buttonSaveMapState":
                 case "buttonSettings":
-                case "buttonSelectByAttribute":
+                case "buttonFilterVisibility":
                 case "buttonSearch":
                     toBeImplemented = true;
                     break;
@@ -345,7 +345,13 @@ namespace EarthRangerDatabase.Views
                         }
                     }
                     break;
-
+                case "buttonZomToLayer":
+                    if (MapLayersHandler.CurrentMapLayer != null)
+                    {
+                        Extents layerExtents = MapControl.get_layerExtents(MapLayersHandler.CurrentMapLayer.Handle);
+                        MapControl.Extents = layerExtents;
+                    }
+                    break;
                 case "buttonLayers":
                     var mlw = MapLayersWindow.GetInstance();
 
