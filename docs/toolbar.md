@@ -32,4 +32,4 @@ The mapping toolbar consists of 24 icons. The number of icons will change as dev
 
 Some of the toolbars are yet to be implemented
 
-[Back to index](index.md)
+[Back to mapping window](mapping_window.md)

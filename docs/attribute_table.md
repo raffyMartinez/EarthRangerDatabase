@@ -1,6 +1,6 @@
 # Attribute table
 
-A shapefile consists of features that you see on the map plus data for each attribute. The data can be viewed as a table.
+A shapefile consists of features that you see on the map plus data for each feature. The data can be viewed as a table.
 
 ![Attribute table](images/attribute_table_window.png)
 
