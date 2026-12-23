@@ -57,3 +57,6 @@ If Visual Studio cannot find the COM Interop assemblies:
 ### Missing API Keys or Local Data Paths *(Optional)*
 *(Remove this section if your app does not use external tile APIs or local sample files.)*
 * If using custom map tile providers (such as Google Map Tiles), add your API key in `App.config` / your settings file before running.
+
+## Dcoumentation
+Read the full documentation in the [User Guide](docs/index.md).
