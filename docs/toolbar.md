@@ -22,9 +22,9 @@ The mapping toolbar consists of 24 icons. The number of icons will change as dev
 |15|Select map feature for vector layers|
 |16|Select features using a polygon|
 |17|Select none|
-|18|Measure|
+|18|[Measure](measuring_on_the_map.md)|
 |19|Save current map view|
-|20|Attribute table of current layer|
+|20|[Attribute table](attribute_table.md) of current layer|
 |21|Filter features visible on the map|
 |22||
 |23|Mapping window settings|
