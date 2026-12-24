@@ -469,6 +469,9 @@ namespace EarthRangerDatabase.Views
             string feedfBack = "";
             switch (layer)
             {
+                case "coast guard":
+                    success = CommonLayersManager.AddCGStationsPoints(out feedfBack, true, true);
+                    break;
                 case "wps fishing grounds":
                     success = CommonLayersManager.AddWPSFishingGrounds(out feedfBack, true, true);
                     if (success)

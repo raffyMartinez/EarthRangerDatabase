@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EarthRangerDatabase.Views"
         mc:Ignorable="d"
-        Title="Select layers" Height="319.074" Width="353.922">
+        Title="Select layers" Height="352.074" Width="353.922">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -17,6 +17,7 @@
             <CheckBox Content="WPS fishing grounds" Margin="5 5" x:Name="checkWPSFG" Tag="wps fishing grounds"/>
             <CheckBox Content="FMA boundary" Margin="5 5" x:Name="checkFMABoundary" Tag="fma boundary"/>
             <CheckBox Content="Municipal waters" Margin="5 5" x:Name="checkMunWater" Tag="municipal waters"/>
+            <CheckBox Content="Coast guard stations" Margin="5 5" x:Name="checkCoastGuard" Tag="coast guard"/>
             <CheckBox Content="LGU Poblacion" Margin="5 5" x:Name="checkLGUPoblacion" Tag="lgu poblacion"/>
             <CheckBox Content="Coral reef area" Margin="5 5" x:Name="checkCorals" Tag="reef area"/>
             <CheckBox Content="South China Sea features" Margin="5 5" x:Name="checkSCSFeatures" Tag="scs features"/>

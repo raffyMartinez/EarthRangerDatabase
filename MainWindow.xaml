@@ -95,7 +95,7 @@
                     <DataGrid x:Name="OverdueBoatsByOrgDataGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All" SelectionUnit="FullRow" ItemsSource="{Binding}" MouseDoubleClick="OnGridMouseDoubleClick" CurrentCellChanged="OnDataGridCellChanged" LoadingRow="OnGridLoadingRow"/>-->
                     
                     <Label Content="Number of events by month" Margin="0 20 0 5"/>
-                    <DataGrid x:Name="summaryDataGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All" SelectionUnit="Cell" CurrentCellChanged="OnDataGridCellChanged" MouseRightButtonUp="OnCreateContextMenu"/>
+                    <DataGrid x:Name="summaryDataGrid" AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="All" SelectionUnit="Cell" CurrentCellChanged="OnDataGridCellChanged" MouseRightButtonUp="OnCreateContextMenu" ItemsSource="{Binding}"/>
                 </StackPanel>
             </ScrollViewer>
 

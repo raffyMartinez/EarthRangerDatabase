@@ -56,9 +56,9 @@ namespace EarthRangerDatabase.Entities
                                 FishingGroundName = reader["FGName"].ToString()
                             };
 
-                            if (reader["ptX"] != DBNull.Value && reader["ptY"] != DBNull.Value)
+                            if (reader["ptX"] != DBNull.Value && reader["ptY"] != DBNull.Value && (double)reader["ptX"]>0 && (double)reader["ptY"]>0)
                             {
-                                fg.Coordinate = new Mapping.Coordinate((float)reader["ptY"], (float)reader["ptX"]);
+                                fg.Coordinate = new Mapping.Coordinate((float)(double)reader["ptY"], (float)(double)reader["ptX"]);
                             }
                             this_list.Add(fg);
                         }

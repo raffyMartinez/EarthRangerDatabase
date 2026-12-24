@@ -416,6 +416,8 @@ namespace EarthRangerDatabase
 
         private void CreateGridOfEventSummaryByMonth(DataGrid dataGrid, List<MonthEventCounts> source)
         {
+            
+
             // Clear existing columns
             dataGrid.Columns.Clear();
             dataGrid.ItemsSource = null;
@@ -432,22 +434,47 @@ namespace EarthRangerDatabase
                 .ToList();
 
             // Create row objects
+            //var rows = source
+            //    .GroupBy(x => x.MonthOfEvent)
+            //    .OrderBy(x => x.Key)
+            //    .Select(g => new
+            //    {
+            //        // Format date to string here so the Total row can share the same type
+            //        MonthDisplay = g.Key.ToString("MMM-yyyy"),
+
+            //        EventCounts = g
+            //            .GroupBy(x => x.EventType)
+            //            .ToDictionary(
+            //                x => x.Key,
+            //                x => x.Sum(y => y.EventCount)),
+
+            //        // Sum the count of all events for this specific month
+            //        TotalCount = g.Sum(x => x.EventCount)
+            //    })
+            //    .ToList();
+
+
             var rows = source
                 .GroupBy(x => x.MonthOfEvent)
                 .OrderBy(x => x.Key)
-                .Select(g => new
+                .Select(g =>
                 {
-                    // Format date to string here so the Total row can share the same type
-                    MonthDisplay = g.Key.ToString("MMM-yyyy"),
-
-                    EventCounts = g
+                    // Group counts for this month first
+                    var monthLookup = g
                         .GroupBy(x => x.EventType)
-                        .ToDictionary(
-                            x => x.Key,
-                            x => x.Sum(y => y.EventCount)),
+                        .ToDictionary(x => x.Key, x => x.Sum(y => y.EventCount));
 
-                    // Sum the count of all events for this specific month
-                    TotalCount = g.Sum(x => x.EventCount)
+                    // Ensure EVERY eventType exists in the dictionary (0 if missing)
+                    var fullEventCounts = eventTypes.ToDictionary(
+                        et => et,
+                        et => monthLookup.TryGetValue(et, out int count) ? count : 0);
+
+                    return new
+                    {
+                        MonthDisplay = g.Key.ToString("MMM-yyyy"),
+                        EventCounts = fullEventCounts,
+                        TotalCount = g.Sum(x => x.EventCount)
+                    };
                 })
                 .ToList();
 
@@ -508,8 +535,11 @@ namespace EarthRangerDatabase
                     Header = eventType,
                     Binding = new Binding($"EventCounts[{eventType}]")
                     {
-                        TargetNullValue = 0,
-                        FallbackValue = 0
+                        //TargetNullValue = "0",
+                        //FallbackValue = "0"
+                        StringFormat = "#,##0;-#,##0;''",
+                        TargetNullValue = string.Empty,
+                        FallbackValue = string.Empty
                     },
                     HeaderStyle = rightAlignedHeaderStyle,
                     ElementStyle = rightAlignedCellStyle
@@ -524,12 +554,19 @@ namespace EarthRangerDatabase
             // -------------------------
             // Total Column (Right side)
             // -------------------------
+
+            var boldRightAlignedCellStyle = new Style(typeof(TextBlock));
+            boldRightAlignedCellStyle.Setters.Add(new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Right));
+            boldRightAlignedCellStyle.Setters.Add(new Setter(TextBlock.FontWeightProperty, FontWeights.Bold));
+
             var totalColumn = new DataGridTextColumn
             {
                 Header = "Total",
-                Binding = new Binding("TotalCount"),
-                //ElementStyle = boldTextStyle,
-                ElementStyle = rightAlignedCellStyle,
+                Binding = new Binding("TotalCount")
+                {
+                    StringFormat = "#,##0;-#,##0;''",
+                },
+                ElementStyle = boldRightAlignedCellStyle,
                 HeaderStyle = rightAlignedHeaderStyle,
 
             };
@@ -839,6 +876,7 @@ namespace EarthRangerDatabase
 
             CreateGridOfEventSummaryByMonth(summaryDataGrid, SummaryStatRepository.getMonthEventCounts());
             FillDataGridWithNoReturnDateTrips();
+            
             labelTripsNotReturned.Content = $"Overdue boats as of {DateTime.Now.ToString("MMMM dd, yyyy")}";
             SetGridVisibility("stats");
         }

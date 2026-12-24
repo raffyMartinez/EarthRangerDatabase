@@ -54,8 +54,10 @@ namespace EarthRangerDatabase.Entities
                             }
                             else if (!string.IsNullOrEmpty(ret_id))
                             {
-
-                                trip.Return = Globals.ER_monitoring_event_VM.GetEventFromGUID(Guid.Parse(dep_id));
+                                if (!string.IsNullOrEmpty(dep_id))
+                                {
+                                    trip.Return = Globals.ER_monitoring_event_VM.GetEventFromGUID(Guid.Parse(dep_id));
+                                }
                                 //trip.UserGUID = trip.Return.UserID;
                             }
                             else

@@ -111,6 +111,73 @@ namespace EarthRangerDatabase.Mapping
                 return false;
             }
         }
+
+        public static bool AddCGStationsPoints(out string feedBack, bool isVisible, bool isLabelled = false)
+        {
+            if (Directory.Exists($@"{LayersFolder}\cg stations"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\cg stations", "*.shp");
+                {
+                    if (files.Length >= 0)
+                    {
+                        var result = MapLayersHandler.FileOpenHandler(files[0], "Coast Guard stations", layerkey: "cg_stations", isVisible: isVisible);
+                        if (isLabelled)
+                        {
+                            MapWinGIS.Shapefile sf = (Shapefile)MapLayersHandler.CurrentMapLayer.LayerObject;
+
+                            int fieldIndex = sf.get_FieldIndexByName("Name of St");
+                            if (fieldIndex != -1)
+                            {
+                                MapWinGIS.Field fld = sf.get_Field(fieldIndex);
+                                fld.Alias = "Name of station";
+                            }
+
+                            fieldIndex = sf.get_FieldIndexByName("Radio Inst");
+                            if (fieldIndex != -1)
+                            {
+                                MapWinGIS.Field fld = sf.get_Field(fieldIndex);
+                                fld.Alias = "Is radio installed";
+                            }
+
+                            fieldIndex = sf.get_FieldIndexByName("Type of Ra");
+                            if (fieldIndex != -1)
+                            {
+                                MapWinGIS.Field fld = sf.get_Field(fieldIndex);
+                                fld.Alias = "Type of radio";
+                            }
+
+                            sf.Labels.Generate("[Name of St]", tkLabelPositioning.lpCentroid, false);
+                            sf.Labels.FontName = "Arial";
+                            sf.Labels.FontSize = 10;
+                            sf.Labels.FontColor = 0; // RGB integer (0 = Black)
+                            sf.Labels.HaloVisible = true; // Adds a halo for readability
+                            sf.Labels.HaloSize = 2;
+                            sf.Labels.FrameVisible = false;
+
+                            var opts = sf.DefaultDrawingOptions;
+                            opts.PointType = MapWinGIS.tkPointSymbolType.ptSymbolFontCharacter;
+                            opts.FontName = "Wingdings";
+                            opts.PointCharacter = 171; // 5-pointed star in Wingdings (172 = outlined star)
+                            opts.PointSize = 12;
+                            opts.FillColor =  new Utils().ColorByName(tkMapColor.Yellow);
+
+                            
+                            // 5. Make sure labels are visible and redraw the map
+                            sf.Labels.Visible = true;
+
+                        }
+                        feedBack = result.errMsg;
+                        return result.success;
+                    }
+                    else
+                    {
+                        feedBack = "File not found";
+                    }
+                }
+            }
+            feedBack = "Folder for WPS fishing grounds not found";
+            return false;
+        }
         public static bool AddWPSFishingGrounds(out string feedBack, bool isVisible, bool isLabelled = false)
         {
             if (Directory.Exists($@"{LayersFolder}\wps fishing grounds"))
