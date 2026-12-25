@@ -5,27 +5,36 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EarthRangerDatabase.Views"
         mc:Ignorable="d"
-        Title="Select layers" Height="352.074" Width="353.922">
+        Title="Select layers" Height="399.074" Width="353.922">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="290"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Label Content="Select layers to add to map" HorizontalAlignment="Center" VerticalAlignment="Center" Height="30" FontSize="14" FontWeight="Bold"/>
-        <StackPanel Grid.Row="1" Margin="10" x:Name="panelLayers">
-            <CheckBox Content="WPS fishing grounds" Margin="5 5" x:Name="checkWPSFG" Tag="wps fishing grounds"/>
-            <CheckBox Content="FMA boundary" Margin="5 5" x:Name="checkFMABoundary" Tag="fma boundary"/>
-            <CheckBox Content="Municipal waters" Margin="5 5" x:Name="checkMunWater" Tag="municipal waters"/>
-            <CheckBox Content="Coast guard stations" Margin="5 5" x:Name="checkCoastGuard" Tag="coast guard"/>
-            <CheckBox Content="LGU Poblacion" Margin="5 5" x:Name="checkLGUPoblacion" Tag="lgu poblacion"/>
-            <CheckBox Content="Coral reef area" Margin="5 5" x:Name="checkCorals" Tag="reef area"/>
-            <CheckBox Content="South China Sea features" Margin="5 5" x:Name="checkSCSFeatures" Tag="scs features"/>
-            <CheckBox Content="South China Sea features (minimal set)" Margin="5 5" x:Name="checkSCSFeaturesMinimal" Tag="scs features minimal"/>
-            <CheckBox Content="Depth contours" Margin="5 5" x:Name="checkDepthContours" Tag="depth contours"/>
-            
-        </StackPanel>
-        <WrapPanel Grid.Row="2" HorizontalAlignment="Right">
+        <TabControl Grid.Row="1" Margin="10" x:Name="tabcontrolChecks">
+            <TabItem Header="Vectors layers" x:Name="tabVector" >
+                <StackPanel  Margin="10" x:Name="panelLayers">
+                    <CheckBox Content="WPS fishing grounds" Margin="5 5" x:Name="checkWPSFG" Tag="wps fishing grounds"/>
+                    <CheckBox Content="FMA boundary" Margin="5 5" x:Name="checkFMABoundary" Tag="fma boundary"/>
+                    <CheckBox Content="Municipal waters" Margin="5 5" x:Name="checkMunWater" Tag="municipal waters"/>
+                    <CheckBox Content="Coast guard stations" Margin="5 5" x:Name="checkCoastGuard" Tag="coast guard"/>
+                    <CheckBox Content="LGU Poblacion" Margin="5 5" x:Name="checkLGUPoblacion" Tag="lgu poblacion"/>
+                    <CheckBox Content="Coral reef area" Margin="5 5" x:Name="checkCorals" Tag="reef area"/>
+                    <CheckBox Content="South China Sea features" Margin="5 5" x:Name="checkSCSFeatures" Tag="scs features"/>
+                    <CheckBox Content="South China Sea features (minimal set)" Margin="5 5" x:Name="checkSCSFeaturesMinimal" Tag="scs features minimal"/>
+                    <CheckBox Content="Depth contours" Margin="5 5" x:Name="checkDepthContours" Tag="depth contours"/>
+
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Charts" x:Name="tabCharts">
+                <StackPanel Margin="10">
+                    <CheckBox Content="4723A" Margin="5 5" x:Name="check4723A" Tag="chart 4723AHC"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Margin="0 10 0 0">
             <Button Content="Cancel" x:Name="buttonCancel" Click="OnButtonClick" Margin="5 0" Height="25" Width="50" IsCancel="True"/>
             <Button Content="Ok" IsDefault="True" x:Name="buttonOk" Click="OnButtonClick" Margin="5 0" Height="25" Width="50"/>
         </WrapPanel>

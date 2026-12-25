@@ -387,7 +387,11 @@ namespace EarthRangerDatabase.Views
                     Close();
                     break;
                 case "buttonAttributes":
-                    Shapefile sf = MapLayersHandler.CurrentMapLayer.LayerObject as Shapefile;
+                    Shapefile sf = null;
+                    if (MapLayersHandler.CurrentMapLayer != null)
+                    {
+                        sf = MapLayersHandler.CurrentMapLayer.LayerObject as Shapefile;
+                    }
                     if (sf == null) return;
 
                     var attrWindow = new AttributeTableWindow(MapControl, sf, MapLayersHandler.CurrentMapLayer.Handle)
@@ -469,6 +473,10 @@ namespace EarthRangerDatabase.Views
             string feedfBack = "";
             switch (layer)
             {
+                case "chart 4723AHC":
+                    string chartName = layer.Split(' ')[1];
+                    success = CommonLayersManager.AddChart(chartName, out feedfBack, true);
+                    break;
                 case "coast guard":
                     success = CommonLayersManager.AddCGStationsPoints(out feedfBack, true, true);
                     break;

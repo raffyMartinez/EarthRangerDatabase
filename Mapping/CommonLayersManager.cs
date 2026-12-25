@@ -112,6 +112,32 @@ namespace EarthRangerDatabase.Mapping
             }
         }
 
+        public static bool AddChart(string chartName,  out string feedBack, bool isVisible )
+        {
+            if (Directory.Exists($@"{LayersFolder}\charts"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\charts", $"{chartName}.tif");            
+                if(files.Length>0)
+                {
+                    //var img = new MapWinGIS.Image();
+                    //if (img.Open($@"{files[0]}", MapWinGIS.ImageType.USE_FILE_EXTENSION, false, null))
+                    //{
+                    //    int layerHandle = MapLayersHandler.MapControl.AddLayer(img, true);
+                    //    // Optional: set projection/visibility checks if needed
+                    //}
+
+                    var result = MapLayersHandler.FileOpenHandler(files[0], $"Chart {chartName}", layerkey: $"chart_{chartName}", isVisible: isVisible);
+                    feedBack = result.errMsg;
+                    return result.success;
+                }
+                else
+                {
+                    feedBack = "File not found";
+                }
+            }
+            feedBack = "Folder charts not found";
+            return false;
+        }
         public static bool AddCGStationsPoints(out string feedBack, bool isVisible, bool isLabelled = false)
         {
             if (Directory.Exists($@"{LayersFolder}\cg stations"))

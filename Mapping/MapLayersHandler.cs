@@ -909,7 +909,7 @@ namespace EarthRangerDatabase.Mapping
         public GeoProjection GeoProjection { get; set; }
 
 
-        public async Task<(bool success, string errMsg)> GridFileOpenHandler(string fileName, string layerName = "", bool reproject = false, string layerkey = "", bool layerAtBottom = false, bool isVisible=true)
+        public async Task<(bool success, string errMsg)> GridFileOpenHandler(string fileName, string layerName = "", bool reproject = false, string layerkey = "", bool layerAtBottom = false, bool isVisible = true)
         {
             _layerKey = layerkey;
             LayerFromFileOpenIsGrid = false;
@@ -950,19 +950,61 @@ namespace EarthRangerDatabase.Mapping
             return (success, errMsg);
         }
 
+        public bool LoadScannedMapWithOverviews(AxMapWinGIS.AxMap axMap, string tifPath)
+        {
+            bool success = true;
+
+            if (!File.Exists(tifPath))
+                throw new FileNotFoundException("GeoTIFF not found.", tifPath);
+
+            // 1. Check if overviews already exist (internal or external .ovr)
+            var fm = new FileManager();
+            if (!fm.get_HasGdalOverviews(tifPath))
+            {
+                var gdalUtils = new GdalUtils();
+
+                // Keep overview file size small and fast to read
+                string[] configOptions = new[]
+                {
+                    "COMPRESS_OVERVIEW DEFLATE",
+                    "PREDICTOR_OVERVIEW 2",
+                    "INTERLEAVE_OVERVIEW PIXEL"
+                };
+
+                // Pass null for overviewList (auto-calculates 2, 4, 8, 16...) and null for bandList (all bands)
+                success = gdalUtils.GdalBuildOverviews(
+                    tifPath,
+                    tkGDALResamplingMethod.grmCubic,
+                    null,
+                    null,
+                    configOptions
+                );
+
+                if (!success)
+                {
+                    Console.WriteLine("GdalBuildOverviews failed: " +
+                                    gdalUtils.ErrorMsg[gdalUtils.LastErrorCode] +
+                                    " | Details: " + gdalUtils.DetailedErrorMsg);
+                }
+            }
+
+
+            return success;
+        }
+
         /// <summary>
         /// Handles the opening of map layer files from a file open dialog
         /// </summary>
         /// <param name="fileName"></param>
         /// <returns></returns>
         public (bool success, string errMsg) FileOpenHandler(
-            string fileName, 
-            string layerName = "", 
-            bool reproject = false, 
-            string layerkey = "", 
-            bool layerAtBottom = false, 
+            string fileName,
+            string layerName = "",
+            bool reproject = false,
+            string layerkey = "",
+            bool layerAtBottom = false,
             bool isVisible = true,
-            bool showInLayersUI=true
+            bool showInLayersUI = true
             )
         {
             _layerKey = layerkey;
@@ -970,113 +1012,141 @@ namespace EarthRangerDatabase.Mapping
             var success = false;
             var errMsg = "";
             var fm = new FileManager();
-
+            bool hasOverview = false;
             if (!fm.get_IsSupported(fileName))
             {
                 errMsg = "Datasource isn't supported by MapWinGIS";
             }
             else
             {
-                var obj = fm.Open(fileName, tkFileOpenStrategy.fosAutoDetect, null);
-                if (fm.LastOpenIsSuccess)
+                if (fm.IsRgbImage[fileName])
                 {
-                    if (fm.LastOpenStrategy == tkFileOpenStrategy.fosVectorLayer)
+                    var img = new MapWinGIS.Image();
+                    hasOverview = LoadScannedMapWithOverviews(MapControl, fileName);
+                    if (!img.Open(fileName, ImageType.USE_FILE_EXTENSION, false, null))
                     {
-                        var prevExtents = MapControl.Extents;
-                        MapControl.LockWindow(tkLockMode.lmLock);
-
-                        var shapefile = obj as Shapefile;
-                        success = shapefile != null;
-                        if (success)
-                        {
-                            if (reproject)
-                            {
-                                int reprojectCount = 0;
-                                Shapefile sf;
-                                if (GeoProjection != null)
-                                {
-                                    sf = shapefile.Reproject(GeoProjection, reprojectCount);
-                                }
-                                else
-                                {
-                                    sf = shapefile.Reproject(MapControl.GeoProjection, reprojectCount);
-                                }
-                                if (reprojectCount > 0 || sf.NumShapes > 0)
-                                {
-                                    shapefile = sf;
-                                }
-
-                                
-                            }
-                            if (AddLayer(
-                                sf: shapefile, 
-                                layerName: layerName, 
-                                layerKey: layerkey, 
-                                isVisible: isVisible, 
-                                showInLayersUI: showInLayersUI) < 0)
-                            {
-                                success = false;
-                                errMsg = "Failed to add layer to map";
-                            }
-                            else
-                            {
-                                if (prevExtents != null)
-                                {
-                                    MapControl.Extents = prevExtents;
-                                }
-                            }
-                        }
-                        MapControl.LockWindow(tkLockMode.lmUnlock);
-
+                        Console.WriteLine("Failed to open image: " + img.get_ErrorMsg(img.LastErrorCode));
+                        success= false;
+                        errMsg = "Failed to load image";
                     }
-                    else if (fm.LastOpenStrategy == tkFileOpenStrategy.fosRgbImage)
+                    else
                     {
-                        var folderPath = Path.GetDirectoryName(fileName);
-                        var file = Path.GetFileNameWithoutExtension(fileName);
-                        var ext = Path.GetExtension(fileName);
-                        var prjFile = $@"{folderPath}\{file}.prj";
-                        var worldFile = $@"{folderPath}\{file}.{WorldfileExtension(ext)}";
-
-                        if (File.Exists(prjFile) || File.Exists(worldFile))
+                        if (AddLayer(img, layerKey: layerkey) < 0)
                         {
-                            var image = obj as MapWinGIS.Image;
-                            success = image != null;
-                            if (success)
-                            {
-                                if (AddLayer(image, layerKey: layerkey) < 0)
-                                {
-                                    success = false;
-                                    errMsg = "Failed to add layer to map";
-                                }
-                            }
+                            success = false;
+                            errMsg = "Failed to add layer to map";
                         }
                         else
                         {
-                            errMsg = $"{fileName} does not have a projection or world file";
-                        }
-                    }
-                    else if (fm.LastOpenStrategy == tkFileOpenStrategy.fosDirectGrid
-                          || fm.LastOpenStrategy == tkFileOpenStrategy.fosProxyForGrid)
-                    {
-                        var grid = new MapWinGIS.Grid();
-                        success = grid.Open(fileName, GridDataType.DoubleDataType, false, GridFileType.UseExtension, null);
-                        if (success)
-                        {
-                            LayerFromFileOpenIsGrid = true;
-                            AddLayer(
-                               grid,
-                               layerName: layerName == null ? Path.GetFileName(fileName) : layerName,
-                               visible: true,
-                               showInLayerUI: true,
-                               layerKey: layerkey,
-                               layerAtBottom: layerAtBottom
-                               );
+                            success = true;
                         }
                     }
                 }
                 else
                 {
-                    errMsg = "Failed to open datasource: " + fm.get_ErrorMsg(fm.LastErrorCode);
+                    var obj = fm.Open(fileName, tkFileOpenStrategy.fosAutoDetect, null);
+                    if (fm.LastOpenIsSuccess)
+                    {
+                        if (fm.LastOpenStrategy == tkFileOpenStrategy.fosVectorLayer)
+                        {
+                            var prevExtents = MapControl.Extents;
+                            MapControl.LockWindow(tkLockMode.lmLock);
+
+                            var shapefile = obj as Shapefile;
+                            success = shapefile != null;
+                            if (success)
+                            {
+                                if (reproject)
+                                {
+                                    int reprojectCount = 0;
+                                    Shapefile sf;
+                                    if (GeoProjection != null)
+                                    {
+                                        sf = shapefile.Reproject(GeoProjection, reprojectCount);
+                                    }
+                                    else
+                                    {
+                                        sf = shapefile.Reproject(MapControl.GeoProjection, reprojectCount);
+                                    }
+                                    if (reprojectCount > 0 || sf.NumShapes > 0)
+                                    {
+                                        shapefile = sf;
+                                    }
+
+
+                                }
+                                if (AddLayer(
+                                    sf: shapefile,
+                                    layerName: layerName,
+                                    layerKey: layerkey,
+                                    isVisible: isVisible,
+                                    showInLayersUI: showInLayersUI) < 0)
+                                {
+                                    success = false;
+                                    errMsg = "Failed to add layer to map";
+                                }
+                                else
+                                {
+                                    if (prevExtents != null)
+                                    {
+                                        MapControl.Extents = prevExtents;
+                                    }
+                                }
+                            }
+                            MapControl.LockWindow(tkLockMode.lmUnlock);
+
+                        }
+                        else if (fm.LastOpenStrategy == tkFileOpenStrategy.fosRgbImage)
+                        {
+                            var folderPath = Path.GetDirectoryName(fileName);
+                            var file = Path.GetFileNameWithoutExtension(fileName);
+                            var ext = Path.GetExtension(fileName);
+                            var prjFile = $@"{folderPath}\{file}.prj";
+                            var worldFile = $@"{folderPath}\{file}.{WorldfileExtension(ext)}";
+                            var image = obj as MapWinGIS.Image;
+                            bool hasCrs = image != null && image.GeoProjection != null && !image.GeoProjection.IsEmpty;
+                            
+
+                            if (File.Exists(prjFile) || File.Exists(worldFile) || hasCrs)
+                            {
+                                hasOverview = LoadScannedMapWithOverviews(MapControl, fileName);
+
+                                //var image = obj as MapWinGIS.Image;
+                                if (AddLayer(image, layerKey: layerkey) < 0)
+                                {
+                                    success = false;
+                                    errMsg = "Failed to add layer to map";
+                                }
+
+                            }
+                            else
+                            {
+                                errMsg = $"{fileName} does not have a projection or world file";
+                            }
+                        }
+                        else if (fm.LastOpenStrategy == tkFileOpenStrategy.fosDirectGrid
+                              || fm.LastOpenStrategy == tkFileOpenStrategy.fosProxyForGrid)
+                        {
+                            var grid = new MapWinGIS.Grid();
+                            success = grid.Open(fileName, GridDataType.DoubleDataType, false, GridFileType.UseExtension, null);
+                            if (success)
+                            {
+                                LayerFromFileOpenIsGrid = true;
+                                AddLayer(
+                                   grid,
+                                   layerName: layerName == null ? Path.GetFileName(fileName) : layerName,
+                                   visible: true,
+                                   showInLayerUI: true,
+                                   layerKey: layerkey,
+                                   layerAtBottom: layerAtBottom
+                                   );
+                            }
+                        }
+                    }
+                    else
+                    {
+                        errMsg = "Failed to open datasource: " + fm.get_ErrorMsg(fm.LastErrorCode);
+                    }
                 }
             }
             if (success)
@@ -1187,7 +1257,7 @@ namespace EarthRangerDatabase.Mapping
             if (h >= 0)
             {
                 //if (layerName.Length == 0)
-                if(string.IsNullOrEmpty(layerName))
+                if (string.IsNullOrEmpty(layerName))
                 {
                     layerName = Path.GetFileName(sf.Filename);
                 }
@@ -1195,11 +1265,11 @@ namespace EarthRangerDatabase.Mapping
                 _axmap.set_LayerKey(h, layerKey);
                 _currentMapLayer = SetMapLayer(
                    layerHandle: h,
-                   layerName: layerName, 
-                   isVisible: isVisible, 
-                   ShowInLayerUI: showInLayersUI, 
-                   gp:sf.GeoProjection,
-                   layerType: "ShapefileClass", 
+                   layerName: layerName,
+                   isVisible: isVisible,
+                   ShowInLayerUI: showInLayersUI,
+                   gp: sf.GeoProjection,
+                   layerType: "ShapefileClass",
                    fileName: sf.Filename);
                 _currentMapLayer.LayerKey = layerKey;
                 _currentMapLayer.MappingMode = mappingMode;
@@ -1226,7 +1296,7 @@ namespace EarthRangerDatabase.Mapping
                     if (h > 0)
                     {
                         //if (layerName.Length == 0)
-                        if(string.IsNullOrEmpty(layerName))
+                        if (string.IsNullOrEmpty(layerName))
                         {
                             layerName = Path.GetFileName(sf.Filename);
                         }

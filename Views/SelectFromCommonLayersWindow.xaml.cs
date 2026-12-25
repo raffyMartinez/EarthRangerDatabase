@@ -27,20 +27,41 @@ namespace EarthRangerDatabase.Views
 
         private void SelectFromCommonLayersWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            foreach (var control in panelLayers.Children)
-            {
-                if (control is CheckBox)
-                {
-                    CheckBox chk = (CheckBox)control;
-                    var ml = ((MappingWindow)Owner).MapLayersHandler.get_MapLayerByKey(chk.Tag.ToString());
 
-                    if (ml != null)
+            foreach (var item in tabcontrolChecks.Items)
+            {
+                TabItem tab = item as TabItem;
+                if (tab != null)
+                {
+                    StackPanel panel = tab.Content as StackPanel;
+                    if (panel != null)
                     {
-                        chk.IsChecked = true;
-                        chk.IsEnabled = false;
+                        foreach (UIElement child in panel.Children)
+                        {
+                            CheckBox chk = child as CheckBox;
+                            var ml = ((MappingWindow)Owner).MapLayersHandler.get_MapLayerByKey(chk.Tag.ToString());
+                            if (ml != null)
+                            {
+                                chk.IsChecked = true;
+                                chk.IsEnabled = false;
+                            }
+                        }
                     }
                 }
             }
+            //if (control is CheckBox)
+            //{
+            //    CheckBox chk = (CheckBox)control;
+            //    var ml = ((MappingWindow)Owner).MapLayersHandler.get_MapLayerByKey(chk.Tag.ToString());
+
+            //    if (ml != null)
+            //    {
+            //        chk.IsChecked = true;
+            //        chk.IsEnabled = false;
+            //    }
+            //}
+
+
         }
 
         private void OnButtonClick(object sender, RoutedEventArgs e)
@@ -49,9 +70,37 @@ namespace EarthRangerDatabase.Views
             {
                 case "buttonOk":
                     int n = 0;
+                    foreach (var item in tabcontrolChecks.Items)
+                    {
+                        TabItem tab = item as TabItem;
+                        if (tab != null)
+                        {
+                            StackPanel panel = tab.Content as StackPanel;
+                            if (panel != null)
+                            {
+                                foreach (UIElement child in panel.Children)
+                                {
+                                    CheckBox chk = child as CheckBox;
+                                    if (chk != null && chk.IsChecked == true && chk.IsEnabled)
+                                    {
+                                        ((MappingWindow)Owner).AddCommonlyUsedLayer(chk.Tag.ToString());
+                                        n++;
+                                    }
+                                }
+                            }
+                        }
+
+                    }
+                    if (n > 0)
+                    {
+                        Close();
+                    }
+                    break;
+                case "buttonOk1":
+                    n = 0;
                     foreach (var control in panelLayers.Children)
                     {
-                        if (control is CheckBox )
+                        if (control is CheckBox)
                         {
                             CheckBox chk = (CheckBox)control;
                             if ((bool)(chk.IsChecked) && chk.IsEnabled)
