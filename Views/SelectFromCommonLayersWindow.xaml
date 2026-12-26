@@ -23,7 +23,7 @@
                     <CheckBox Content="LGU Poblacion" Margin="5 5" x:Name="checkLGUPoblacion" Tag="lgu poblacion"/>
                     <CheckBox Content="Coral reef area" Margin="5 5" x:Name="checkCorals" Tag="reef area"/>
                     <CheckBox Content="South China Sea features" Margin="5 5" x:Name="checkSCSFeatures" Tag="scs features"/>
-                    <CheckBox Content="South China Sea features (minimal set)" Margin="5 5" x:Name="checkSCSFeaturesMinimal" Tag="scs features minimal"/>
+                    <CheckBox Content="Payaos" Margin="5 5" x:Name="checkPayaos" Tag="payaos"/>
                     <CheckBox Content="Depth contours" Margin="5 5" x:Name="checkDepthContours" Tag="depth contours"/>
 
                 </StackPanel>

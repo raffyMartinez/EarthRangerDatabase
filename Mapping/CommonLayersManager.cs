@@ -11,12 +11,12 @@ namespace EarthRangerDatabase.Mapping
     {
         private static MapLayersHandler _mapLayersHandler;
         public static string LayersFolder = $@"{AppDomain.CurrentDomain.BaseDirectory}\Layers";
-        
-        public static MapLayer GetMapLayer( out string feedback, string key)
+
+        public static MapLayer GetMapLayer(out string feedback, string key)
         {
             feedback = string.Empty;
             var ml = MapLayersHandler.get_MapLayerByKey(key);
-            if(ml==null)
+            if (ml == null)
             {
                 feedback = "Layer not found";
             }
@@ -40,12 +40,12 @@ namespace EarthRangerDatabase.Mapping
                 {
                     if (files.Length >= 0)
                     {
-                        if( MapLayersHandler.FileOpenHandler(
+                        if (MapLayersHandler.FileOpenHandler(
                             fileName: files[0],
-                            layerName: "WPS fishing grounds", 
-                            layerkey: "wps_fg", 
+                            layerName: "WPS fishing grounds",
+                            layerkey: "wps_fg",
                             isVisible: false,
-                            showInLayersUI:false
+                            showInLayersUI: false
                             ).success)
                         {
                             var ml = MapLayersHandler.get_MapLayerByKey("wps_fg");
@@ -69,7 +69,7 @@ namespace EarthRangerDatabase.Mapping
                             sf.Labels.Visible = true;
                             return sf;
                         }
-                        
+
                     }
                 }
             }
@@ -80,10 +80,10 @@ namespace EarthRangerDatabase.Mapping
         public static bool AddWPSFishingGroundsEx(out string feedBack, bool isVisible, bool isLabelled = false)
         {
             feedBack = string.Empty;
-            var sf= LoadWPSFishingGrounds();
-            if(sf!=null)
+            var sf = LoadWPSFishingGrounds();
+            if (sf != null)
             {
-                if(isVisible)
+                if (isVisible)
                 {
                     //MapLayersHandler.
                 }
@@ -112,12 +112,12 @@ namespace EarthRangerDatabase.Mapping
             }
         }
 
-        public static bool AddChart(string chartName,  out string feedBack, bool isVisible )
+        public static bool AddChart(string chartName, out string feedBack, bool isVisible)
         {
             if (Directory.Exists($@"{LayersFolder}\charts"))
             {
-                var files = Directory.GetFiles($@"{LayersFolder}\charts", $"{chartName}.tif");            
-                if(files.Length>0)
+                var files = Directory.GetFiles($@"{LayersFolder}\charts", $"{chartName}.tif");
+                if (files.Length > 0)
                 {
                     //var img = new MapWinGIS.Image();
                     //if (img.Open($@"{files[0]}", MapWinGIS.ImageType.USE_FILE_EXTENSION, false, null))
@@ -136,6 +136,45 @@ namespace EarthRangerDatabase.Mapping
                 }
             }
             feedBack = "Folder charts not found";
+            return false;
+        }
+
+        public static bool AddPayaos(out string feedBack, bool isVisible, bool isLabelled = false)
+        {
+            if (Directory.Exists($@"{LayersFolder}\payaos"))
+            {
+                var files = Directory.GetFiles($@"{LayersFolder}\payaos", "*.shp");
+                {
+                    if (files.Length >= 0)
+                    {
+                        var result = MapLayersHandler.FileOpenHandler(files[0], "Payaos", layerkey: "payaos", isVisible: isVisible);
+
+                        MapWinGIS.Shapefile sf = (Shapefile)MapLayersHandler.CurrentMapLayer.LayerObject;
+
+                        var opts = sf.DefaultDrawingOptions;
+                        opts.PointType = MapWinGIS.tkPointSymbolType.ptSymbolFontCharacter;
+                        opts.FontName = "Wingdings";
+                        opts.PointCharacter = 110; // solid filled square 
+                        opts.PointSize = 12;
+                        opts.FillColor = new Utils().ColorByName(tkMapColor.Purple);
+
+                        var sel_opts = sf.SelectionDrawingOptions;
+                        sel_opts.PointType = opts.PointType;
+                        sel_opts.FontName = opts.FontName;
+                        sel_opts.PointCharacter = opts.PointCharacter;
+                        sel_opts.PointSize = opts.PointSize;
+                        sel_opts.FillColor = new Utils().ColorByName(tkMapColor.Yellow);
+
+                        feedBack = result.errMsg;
+                        return result.success;
+                    }
+                    else
+                    {
+                        feedBack = "File not found";
+                    }
+                }
+            }
+            feedBack = "Folder for payaos not found";
             return false;
         }
         public static bool AddCGStationsPoints(out string feedBack, bool isVisible, bool isLabelled = false)
@@ -185,9 +224,16 @@ namespace EarthRangerDatabase.Mapping
                             opts.FontName = "Wingdings";
                             opts.PointCharacter = 171; // 5-pointed star in Wingdings (172 = outlined star)
                             opts.PointSize = 12;
-                            opts.FillColor =  new Utils().ColorByName(tkMapColor.Yellow);
+                            opts.FillColor = new Utils().ColorByName(tkMapColor.OrangeRed);
 
-                            
+                            var sel_opts = sf.SelectionDrawingOptions;
+                            sel_opts.PointType = opts.PointType;
+                            sel_opts.FontName = opts.FontName;
+                            sel_opts.PointCharacter = opts.PointCharacter;
+                            sel_opts.PointSize = opts.PointSize;
+                            sel_opts.FillColor = new Utils().ColorByName(tkMapColor.Yellow);
+
+
                             // 5. Make sure labels are visible and redraw the map
                             sf.Labels.Visible = true;
 
@@ -224,7 +270,7 @@ namespace EarthRangerDatabase.Mapping
                             sf.Labels.FrameVisible = false;
 
                             sf.DefaultDrawingOptions.FillVisible = false;
-                            sf.DefaultDrawingOptions.LineVisible= true;
+                            sf.DefaultDrawingOptions.LineVisible = true;
 
                             // 5. Make sure labels are visible and redraw the map
                             sf.Labels.Visible = true;
@@ -261,9 +307,23 @@ namespace EarthRangerDatabase.Mapping
                             sf.Labels.HaloVisible = true; // Adds a halo for readability
                             sf.Labels.FrameVisible = false;
 
+                            var opts = sf.DefaultDrawingOptions;
+                            opts.PointType = MapWinGIS.tkPointSymbolType.ptSymbolFontCharacter;
+                            opts.FontName = "Wingdings 2";
+                            opts.PointCharacter = 192; // solid pentagon
+                            opts.PointSize = 12;
+                            opts.FillColor = new Utils().ColorByName(tkMapColor.LimeGreen);
+
+                            var sel_opts = sf.SelectionDrawingOptions;
+                            sel_opts.PointType = opts.PointType;
+                            sel_opts.FontName = opts.FontName;
+                            sel_opts.PointCharacter = opts.PointCharacter;
+                            sel_opts.PointSize = opts.PointSize;
+                            sel_opts.FillColor = new Utils().ColorByName(tkMapColor.Yellow);
+
                             // 5. Make sure labels are visible and redraw the map
                             sf.Labels.Visible = true;
-                            
+
                         }
                         feedBack = result.errMsg;
                         return result.success;
@@ -303,9 +363,9 @@ namespace EarthRangerDatabase.Mapping
         //{
         //}
 
-            public static bool AddLGUPoblacion(out string feedback, bool isVisible,bool isLabeled = false)
+        public static bool AddLGUPoblacion(out string feedback, bool isVisible, bool isLabeled = false)
         {
-            if(Directory.Exists($@"{LayersFolder}\municipal_pt"))
+            if (Directory.Exists($@"{LayersFolder}\municipal_pt"))
             {
                 var files = Directory.GetFiles($@"{LayersFolder}\municipal_pt", "*.shp");
                 if (files.Length > 0)
@@ -346,7 +406,7 @@ namespace EarthRangerDatabase.Mapping
 
 
         }
-            public static bool AddReefArea(out string feedback, bool isVisible)
+        public static bool AddReefArea(out string feedback, bool isVisible)
         {
             if (Directory.Exists($@"{LayersFolder}\reef area"))
             {

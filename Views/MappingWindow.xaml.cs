@@ -473,6 +473,9 @@ namespace EarthRangerDatabase.Views
             string feedfBack = "";
             switch (layer)
             {
+                case "payaos":
+                    success = CommonLayersManager.AddPayaos(out feedfBack, true, true);
+                    break;
                 case "chart 4723AHC":
                     string chartName = layer.Split(' ')[1];
                     success = CommonLayersManager.AddChart(chartName, out feedfBack, true);
