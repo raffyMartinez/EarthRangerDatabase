@@ -126,6 +126,7 @@ namespace EarthRangerDatabase.Views
 
         public void SetTile(string tileName)
         {
+            menuImageryDate.IsEnabled = false;
             MapControl.Tiles.Visible = true;
             if (tileName == "None")
             {
@@ -140,7 +141,9 @@ namespace EarthRangerDatabase.Views
             {
                 var providerID = CustomTileProviders.CustomTileProvidersDictionary.FirstOrDefault(x => x.Value == tileName).Key;
                 MapControl.Tiles.ProviderId = providerID;
+
             }
+            menuImageryDate.IsEnabled = MapControl.Tiles.ProviderName == "ESRI World Imagery";
             MapControl.Redraw();
         }
         public string MapTileProvider
@@ -527,11 +530,23 @@ namespace EarthRangerDatabase.Views
             MapWindowManager.MapLayersHandler.CurrentMapLayer.IsCommonlyUsedLayer = success;
             MapWindowManager.MapLayersHandler.CurrentMapLayer.LayerKey = layer;
         }
-        private void onMenuItemClick(object sender, RoutedEventArgs e)
+
+        
+        private async void onMenuItemClick(object sender, RoutedEventArgs e)
         {
 
             switch (((MenuItem)sender).Name)
+            
             {
+                case "menuImageryDate":
+                    var center_pt = MapControl.Extents.Center;
+                    EsriImageryMetadataService eims = new EsriImageryMetadataService();
+                    MessageBox.Show(
+                        await eims.GetTileCaptureDateAsync(MapControl, center_pt.x, center_pt.y),
+                        Database.Globals.MessageBoxCaption,
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Information);
+                    break;
                 case "menuAddSCSFeatures":
                     AddCommonlyUsedLayer("scs features");
                     break;

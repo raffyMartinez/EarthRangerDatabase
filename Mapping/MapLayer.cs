@@ -124,7 +124,10 @@ namespace EarthRangerDatabase.Mapping
             set
             {
                 _layerIsSelectable = value;
-                ((Shapefile)LayerObject).Selectable = _layerIsSelectable;
+                if (LayerObject is Shapefile)
+                {
+                    ((Shapefile)LayerObject).Selectable = _layerIsSelectable;
+                }
             }
         }
         public List<string> ClassificationItemCaptions { get; set; }

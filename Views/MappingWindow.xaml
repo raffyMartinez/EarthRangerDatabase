@@ -30,6 +30,7 @@
                 <MenuItem Header="Extents" x:Name="menuExtents">
                     <MenuItem Header="Philippines EEz" x:Name="menuExtentsEEZ" Click="onMenuItemClick"/>
                     <MenuItem Header="List" x:Name="menuExtentsList" Click="onMenuItemClick"/>
+                    <MenuItem Header="Get date of imagery at extents" x:Name="menuImageryDate" Click="onMenuItemClick"/>
                 </MenuItem>
             </Menu>
 
