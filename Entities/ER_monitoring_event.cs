@@ -206,7 +206,7 @@ namespace EarthRangerDatabase.Entities
             }
         }
 
-        [Editor(typeof(EasyDateTimeEditor), typeof(EasyDateTimeEditor))]
+        [Editor(typeof(EasyDateTimeEditorClocked), typeof(EasyDateTimeEditorClocked))]
         public DateTime Time { get; set; }
 
         public Guid UserID { get; set; }
@@ -349,11 +349,11 @@ namespace EarthRangerDatabase.Entities
             }
         }
 
-        [Editor(typeof(EasyDateTimeEditor), typeof(EasyDateTimeEditor))]
+        [Editor(typeof(EasyDateTimeEditorClocked), typeof(EasyDateTimeEditorClocked))]
         public DateTime? DepartureDate { get; set; }
-        [Editor(typeof(EasyDateTimeEditor), typeof(EasyDateTimeEditor))]
+        [Editor(typeof(EasyDateTimeEditorClocked), typeof(EasyDateTimeEditorClocked))]
         public DateTime? TargetReturnDate { get; set; }
-        [Editor(typeof(EasyDateTimeEditor), typeof(EasyDateTimeEditor))]
+        [Editor(typeof(EasyDateTimeEditorClocked), typeof(EasyDateTimeEditorClocked))]
         public DateTime? ArrivalDate { get; set; }
         public string ArrivalDateString
         {
