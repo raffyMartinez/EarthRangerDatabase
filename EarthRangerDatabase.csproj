@@ -76,6 +76,9 @@
     <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
     </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="SharpVectors.Converters.Wpf, Version=1.8.5.0, Culture=neutral, PublicKeyToken=b532964b8548be77, processorArchitecture=MSIL">
       <HintPath>packages\SharpVectors.1.8.6\lib\net48\SharpVectors.Converters.Wpf.dll</HintPath>
     </Reference>
@@ -244,6 +247,7 @@
     <Compile Include="Views\AttributeTableWindow.xaml.cs">
       <DependentUpon>AttributeTableWindow.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\EasyDateTimeEditor.cs" />
     <Compile Include="Views\FishingGroundInputEditor.cs" />
     <Compile Include="Views\FishingGroundSelectControl.xaml.cs">
       <DependentUpon>FishingGroundSelectControl.xaml</DependentUpon>

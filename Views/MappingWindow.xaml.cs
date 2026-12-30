@@ -126,7 +126,6 @@ namespace EarthRangerDatabase.Views
 
         public void SetTile(string tileName)
         {
-            menuImageryDate.IsEnabled = false;
             MapControl.Tiles.Visible = true;
             if (tileName == "None")
             {
@@ -293,6 +292,10 @@ namespace EarthRangerDatabase.Views
                     CommonLayersManager.LoadWPSFishingGrounds(),
                     nameField: "FGName",
                     idField: "Index");
+            }
+            else
+            {
+                CommonLayersManager.LoadWPSFishingGrounds();
             }
 
         }

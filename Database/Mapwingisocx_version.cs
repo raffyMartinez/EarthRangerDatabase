@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Win32;
-using System;
 
 namespace EarthRangerDatabase.Database
 {
@@ -20,9 +19,9 @@ namespace EarthRangerDatabase.Database
 
             // Check 64-bit / native view first, then 32-bit (WOW6432Node)
             string[] registryPaths = {
-        $@"CLSID\{clsid}\InprocServer32",
-        $@"WOW6432Node\CLSID\{clsid}\InprocServer32"
-    };
+                    $@"CLSID\{clsid}\InprocServer32",
+                    $@"WOW6432Node\CLSID\{clsid}\InprocServer32"
+                                    };
 
             foreach (string path in registryPaths)
             {

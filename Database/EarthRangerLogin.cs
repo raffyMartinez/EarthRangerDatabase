@@ -82,6 +82,8 @@ namespace EarthRangerDatabase.Database
                 return JsonSerializer.Deserialize<TokenResponse>(json);
             }
         }
+
+
         public static bool LoginSuccess { get; private set; }
 
         public static LoginErrorResponse LogInErrorResponse { get; private set; }

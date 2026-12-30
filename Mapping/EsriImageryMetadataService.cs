@@ -9,7 +9,7 @@ namespace EarthRangerDatabase.Mapping
 {
     public class EsriImageryMetadataService
     {
-        private static readonly HttpClient _httpClient = new HttpClient();
+        //private static readonly HttpClient _httpClient = new HttpClient();
 
         public static string ParseImageryMetadata(string jsonResponse, int currentZoom)
         {
@@ -83,17 +83,6 @@ namespace EarthRangerDatabase.Mapping
             string geometry = $"{lon.ToString(CultureInfo.InvariantCulture)},{lat.ToString(CultureInfo.InvariantCulture)}";
             string imageDisplay = $"{axMap.Width},{axMap.Height},96";
 
-            //string url = "https://arcgisonline.com" +
-            //             $"?f=json" +
-            //             $"&geometry={Uri.EscapeDataString(geometry)}" +
-            //             $"&geometryType=esriGeometryPoint" +
-            //             $"&sr=4326" +
-            //             $"&layers=visible" +
-            //             $"&tolerance=1" +
-            //             $"&mapExtent={Uri.EscapeDataString(mapExtent)}" +
-            //             $"&imageDisplay={Uri.EscapeDataString(imageDisplay)}" +
-            //             $"&returnGeometry=false";
-
             var builder = new UriBuilder
             {
                 Scheme = "https",
@@ -113,42 +102,14 @@ namespace EarthRangerDatabase.Mapping
 
             try
             {
-                //string jsonResponse = await _httpClient.GetStringAsync(url);
-
-                string jsonResponse = await EarthRangerDatabase.Database.Globals.HttpClient.GetStringAsync(url);
+                string jsonResponse = await Database.Globals.HttpClient.GetStringAsync(url);
                 return ParseImageryMetadata(jsonResponse, axMap.CurrentZoom);
-
-                //using (JsonDocument doc = JsonDocument.Parse(jsonResponse))
-                //{
-                //    if (!doc.RootElement.TryGetProperty("results", out JsonElement results) || results.GetArrayLength() == 0)
-                //    {
-                //        return "No metadata at this zoom";
-                //    }
-
-                //    // Loop through matched footprint layers to find SRC_DATE2
-                //    foreach (JsonElement item in results.EnumerateArray())
-                //    {
-                //        if (item.TryGetProperty("attributes", out JsonElement attrs))
-                //        {
-                //            if (attrs.TryGetProperty("SRC_DATE2", out JsonElement srcDate2))
-                //            {
-                //                string rawDate = srcDate2.GetString(); // Typically "YYYYMMDD"
-                //                if (DateTime.TryParseExact(rawDate, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime parsed))
-                //                {
-                //                    string source = attrs.TryGetProperty("NICE_NAME", out JsonElement name) ? name.GetString() : "Esri";
-                //                    return $"{parsed:yyyy-MM-dd} ({source})";
-                //                }
-                //            }
-                //        }
-                //    }
-                //}
             }
             catch (Exception ex)
             {
                 return $"Lookup failed: {ex.Message}";
             }
 
-            return "Date unavailable";
         }
     }
 }

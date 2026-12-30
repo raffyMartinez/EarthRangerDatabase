@@ -6,6 +6,10 @@ using System.Collections.ObjectModel;
 using Xceed.Wpf.Toolkit.PropertyGrid.Attributes;
 using EarthRangerDatabase.Entities.ItemsSources;
 using EarthRangerDatabase.Views;
+using Newtonsoft.Json;
+
+using Newtonsoft.Json.Linq;
+
 namespace EarthRangerDatabase.Entities
 {
     public class ER_monitoring_event : INotifyPropertyChanged
@@ -201,6 +205,8 @@ namespace EarthRangerDatabase.Entities
                 return eventName;
             }
         }
+
+        [Editor(typeof(EasyDateTimeEditor), typeof(EasyDateTimeEditor))]
         public DateTime Time { get; set; }
 
         public Guid UserID { get; set; }
@@ -240,7 +246,7 @@ namespace EarthRangerDatabase.Entities
         [Editor(typeof(CoordiinateInputEditor), typeof(CoordiinateInputEditor))]
         public Mapping.Coordinate Location { get; set; }
 
-        
+
         public double? LocationX { get; set; }
         public double? LocationY { get; set; }
         public int? SerialNumber { get; set; }
@@ -297,14 +303,27 @@ namespace EarthRangerDatabase.Entities
 
         //[ItemsSource(typeof(FishingGroundItemsSource))]
         //[Editor(typeof(FishingGroundInputEditor), typeof(FishingGroundInputEditor))]
+
+        private int _targetLocationID;
         [Editor(typeof(SelectFishingGroundEditor), typeof(SelectFishingGroundEditor))]
-        public int TargetLocationID { get; set; }
+        public int TargetLocationID { get {return _targetLocationID; }
+            set
+            {
+                _targetLocationID = value;
+                Location = new Mapping.Coordinate();
+                TargetLocation = new Mapping.Coordinate();
+            } 
+        }
         public string TargetLocationName { get; set; }
 
         public string OtherTargetLocationName { get; set; }
 
+
+        
+
         [Editor(typeof(CoordiinateInputEditor), typeof(CoordiinateInputEditor))]
         public Mapping.Coordinate TargetLocation { get; set; }
+        
         public double? TargetLocationX { get; set; }
         public double? TargetLocationY { get; set; }
 
@@ -329,8 +348,12 @@ namespace EarthRangerDatabase.Entities
                 }
             }
         }
+
+        [Editor(typeof(EasyDateTimeEditor), typeof(EasyDateTimeEditor))]
         public DateTime? DepartureDate { get; set; }
+        [Editor(typeof(EasyDateTimeEditor), typeof(EasyDateTimeEditor))]
         public DateTime? TargetReturnDate { get; set; }
+        [Editor(typeof(EasyDateTimeEditor), typeof(EasyDateTimeEditor))]
         public DateTime? ArrivalDate { get; set; }
         public string ArrivalDateString
         {
@@ -475,4 +498,212 @@ namespace EarthRangerDatabase.Entities
 
         public int? Bearing_0_to_360_degrees { get; set; }
     }
+    public abstract class FishingTripDetails
+    {
+        [JsonProperty("boat_name")]
+        public string BoatName { get; set; }
+
+        [JsonProperty("organization")]
+        public string Organization { get; set; }
+
+        [JsonProperty("number_of_crew")]
+        public int? NumberOfCrew { get; set; }
+
+        [JsonProperty("catch_yn")]
+        public string CatchYn { get; set; }
+
+        public string Remarks { get; set; }
+        [JsonIgnore]
+        public FishingTripCatchDetails FishingTripCatch { get; set; }
+        [JsonIgnore]
+        public DatesAndTargetLocation DatesAndTargetLocation { get; set; }
+
+        [JsonExtensionData]
+        private IDictionary<string, JToken> FlattenedFields
+        {
+            get
+            {
+                var dict = new Dictionary<string, JToken>();
+                var serializer = JsonSerializer.Create(new JsonSerializerSettings
+                {
+                    NullValueHandling = NullValueHandling.Ignore,
+                    DateFormatHandling = DateFormatHandling.IsoDateFormat
+                });
+
+                if (FishingTripCatch != null)
+                {
+                    foreach (var prop in JObject.FromObject(FishingTripCatch, serializer).Properties())
+                        dict[prop.Name] = prop.Value;
+                }
+
+                if (DatesAndTargetLocation != null)
+                {
+                    foreach (var prop in JObject.FromObject(DatesAndTargetLocation, serializer).Properties())
+                        dict[prop.Name] = prop.Value;
+                }
+
+                return dict;
+            }
+        }
+    }
+    public class EarthRangerEventPayload
+    {
+        [JsonProperty("event_type")]
+        public string EventType => EventDetails?.EventType;
+
+        [JsonProperty("time")]
+        public DateTime? Time { get; set; }
+
+        [JsonProperty("location")]
+        public GeoLocation Location { get; set; }
+
+        [JsonProperty("reported_by")]
+        public ReportedByUser ReportedBy { get; set; }
+
+        [JsonProperty("event_details")]
+        public IEventDetails EventDetails { get; set; }
+
+        public string Remarks { get; set; }
+    }
+
+    public class GeoLocation
+    {
+        [JsonProperty("latitude")]
+        public double Latitude { get; set; }
+
+        [JsonProperty("longitude")]
+        public double Longitude { get; set; }
+    }
+
+
+
+    public interface IEventDetails
+    {
+        [JsonIgnore]
+        string EventType { get; }
+    }
+
+    public class ReportedByUser
+    {
+        [JsonProperty("id")]
+        public string Id { get; set; }
+
+        [JsonProperty("content_type")]
+        public string ContentType { get; set; } = "accounts.user";
+    }
+    public class DepartureEventDetails : FishingTripDetails, IEventDetails
+    {
+        public DepartureEventDetails(EarthRangerEventPayload parent)
+        {
+            Parent = parent;
+        }
+
+        public EarthRangerEventPayload Parent { get; private set; }
+        [JsonIgnore]
+        public string EventType => "departure";
+
+
+    }
+
+    public class ReturnEventDetails : FishingTripCatchDetails, IEventDetails
+    {
+        public ReturnEventDetails(EarthRangerEventPayload parent)
+        {
+            Parent = parent;
+        }
+        public EarthRangerEventPayload Parent { get; private set; }
+        [JsonIgnore]
+        public string EventType => "return_log-in";
+
+        //public FishingTripCatchDetails FishingTripCatch { get; set; }
+
+
+
+    }
+
+    public class FishingTripCatchDetails
+    {
+        [JsonProperty("hangin")]
+        public string SeaState { get; set; }
+
+        [JsonProperty("total_catch_all_species_combined_kg")]
+        public double? TotalCatchAllSpeciesCombinedKg { get; set; }
+        [JsonProperty("species_1")]
+        public string Species1 { get; set; }
+
+        [JsonProperty("species_1_catch_kg")]
+        public double? Species1CatchKg { get; set; }
+
+        [JsonProperty("species_2")]
+        public string Species2 { get; set; }
+
+        [JsonProperty("species_2_catch_kg")]
+        public double? Species2CatchKg { get; set; }
+
+        [JsonProperty("species_3")]
+        public string Species3 { get; set; }
+
+        [JsonProperty("species_3_catch_kg")]
+        public double? Species3CatchKg { get; set; }
+
+        [JsonProperty("species_4")]
+        public string Species4 { get; set; }
+
+        [JsonProperty("species_4_catch_kg")]
+        public double? Species4CatchKg { get; set; }
+
+        [JsonProperty("species_5")]
+        public string Species5 { get; set; }
+
+        [JsonProperty("species_5_catch_kg")]
+        public double? Species5CatchKg { get; set; }
+
+        [JsonProperty("species_6")]
+        public string Species6 { get; set; }
+
+        [JsonProperty("species_6_catch_kg")]
+        public double? Species6CatchKg { get; set; }
+    }
+
+    public class DatesAndTargetLocation
+    {
+        //[JsonProperty("actual_arrival_date_log_in")]
+        //public DateTime ActualReturnDate { get; set; }
+        [JsonProperty("departure_date")]
+        public DateTime? DepartureDate { get; set; }
+
+        [JsonProperty("Target_Location")]
+        public GeoLocation TargetLocationCoords { get; set; }
+
+        [JsonProperty("target_location")]
+        public string TargetLocationName { get; set; }
+
+        // Species 1 - 6 (use double? so unused catch weights are omitted when null)
+
+
+        [JsonProperty("target_return_date_log_in")]
+        public DateTime? TargetReturnDateLogIn { get; set; }
+
+        [JsonProperty("actual_arrival_date_log_in")]
+        public DateTime? ActualArrivalDateLogIn { get; set; }
+    }
+    public class PatrolInfoEventDetails : FishingTripDetails, IEventDetails
+    {
+
+        public PatrolInfoEventDetails(EarthRangerEventPayload parent)
+        {
+            Parent = parent;
+        }
+        [JsonIgnore]
+        public EarthRangerEventPayload Parent { get; private set; }
+        [JsonIgnore]
+        public string EventType => "patrol_info";
+
+
+
+
+
+    }
+
+
 }

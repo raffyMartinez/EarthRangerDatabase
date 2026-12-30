@@ -23,6 +23,10 @@ namespace EarthRangerDatabase.Entities
             BoatsCollection.CollectionChanged += BoatsCollection_CollectionChanged;
         }
 
+        public string BoatNameFromID(int boatID)
+        {
+            return BoatsCollection.FirstOrDefault(t => t.BoatID == boatID).BoatName;
+        }
         public bool DeleteRecordInRepo(Boat boat)
         {
             if (boat == null)

@@ -12,6 +12,7 @@ namespace EarthRangerDatabase.Entities.ItemsSources
         {
             ItemCollection boatNames = new ItemCollection();
             var boatsInOrg = Database.Globals.BoatsViewModel.BoatsCollection.Where(t => t.FisherOrg.FisherOrgID == Entities.ER_monitoring_event.CurrentOrgID);
+            boatNames.Add(-999, "OTHER");
             foreach (var item in boatsInOrg)
             {
                 boatNames.Add(item.BoatID, item.BoatName);

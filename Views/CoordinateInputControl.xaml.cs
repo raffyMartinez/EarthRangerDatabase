@@ -61,14 +61,26 @@ namespace EarthRangerDatabase.Views
             //MappingWindow mw = new MappingWindow();
             //mw.ShowDialog();
         }
-
+        public void Reset()
+        {
+            txtXCoord.Text = string.Empty;
+            txtYCoord.Text = string.Empty;
+        }
         private void OnMapInteractionHandler_PointPicked(LayerEventArg e)
         {
             double projX = 0;
             double projY = 0;
             MapInterActionHandler.MapControl.PixelToProj(e.Point.x, e.Point.y, ref projX, ref projY);
-            txtXCoord.Text = projX.ToString();
-            txtYCoord.Text = projY.ToString();
+
+            
+            Coordinate c = new Coordinate();
+            c.Latitude = (float)projY;
+            c.Longitude = (float)projX;
+            Value = c;
+
+            txtXCoord.Text = c.Longitude.ToString();
+            txtYCoord.Text = c.Latitude.ToString();
+
             MapInterActionHandler.PointPicked -= OnMapInteractionHandler_PointPicked;
 
         }

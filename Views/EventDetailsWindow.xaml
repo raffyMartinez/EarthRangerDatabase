@@ -40,7 +40,13 @@
 
         <TabControl Grid.Row="3" x:Name="tabControlEventsSF" Visibility="Collapsed" SelectionChanged="OnTabControlSelectionChanged" Margin="5 10 5 5">
             <TabItem Header="Catch composition" x:Name="tabCatchComposition" >
-                <DataGrid x:Name="dataGridCatchComposition" Margin="5" ItemsSource="{Binding}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"/>
+                <DataGrid x:Name="dataGridCatchComposition" Margin="5" ItemsSource="{Binding}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True">
+                    <!--<DataGrid.ContextMenu>
+                        <ContextMenu x:Name="contextMenuDataGrid">
+                            <MenuItem Header="Add catch composition" Click="OnMenuClick" x:Name="menuAddCatchComposition" />
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>-->
+                </DataGrid>
             </TabItem>
             <TabItem Header="Event updates" x:Name="tabEventUpdates">
                 <DataGrid x:Name="dataGridEventUpdates" Margin="5" ItemsSource="{Binding}" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"/>
