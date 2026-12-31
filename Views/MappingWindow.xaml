@@ -13,7 +13,7 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*" x:Name="gridRowMap"/>
-            <!--<RowDefinition Height="Auto"/>-->
+            <RowDefinition Height="Auto" x:Name="gridRowStatus"/>
         </Grid.RowDefinitions>
         <StackPanel>
             <Menu>
@@ -120,11 +120,10 @@
         <!-- Host for MapWinGIS ActiveX Control -->
         <!--<WindowsFormsHost x:Name="MapHost" Grid.Row="1"/>-->
         <Grid x:Name="MapGrid" Grid.Row="1"/>
+        <WrapPanel Grid.Row="2" Visibility="Collapsed" x:Name="panelStatus">
+            <ProgressBar x:Name="progressBarMapwindow" Height="20" Width="150" Margin="4"/>
+            <Label x:Name="labelStatus"  Height="28" Content="This is a label gone bad"/>
+        </WrapPanel>
 
-        <!--<StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="10">
-            <TextBlock x:Name="CoordsPreviewText" VerticalAlignment="Center" Margin="0,0,20,0" FontWeight="Bold"/>
-            <Button Content="OK" Width="50" Margin="0,0,10,0" Click="OkButton_Click" IsDefault="True" Height="25"/>
-            <Button Content="Cancel" Width="50" IsCancel="True" Height="25"/>
-        </StackPanel>-->
     </Grid>
 </Window>

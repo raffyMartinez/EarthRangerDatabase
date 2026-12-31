@@ -9,6 +9,7 @@ namespace EarthRangerDatabase.Mapping
 {
     public static class CommonLayersManager
     {
+         
         private static MapLayersHandler _mapLayersHandler;
         public static string LayersFolder = $@"{AppDomain.CurrentDomain.BaseDirectory}\Layers";
 
@@ -112,8 +113,11 @@ namespace EarthRangerDatabase.Mapping
             }
         }
 
-        public static bool AddChart(string chartName, out string feedBack, bool isVisible)
+        public static string ErrorMessage { get; set; }
+
+        public async static Task<bool> AddChart(string chartName,  bool isVisible)
         {
+            ErrorMessage = string.Empty;
             if (Directory.Exists($@"{LayersFolder}\charts"))
             {
                 var files = Directory.GetFiles($@"{LayersFolder}\charts", $"{chartName}.tif");
@@ -126,16 +130,17 @@ namespace EarthRangerDatabase.Mapping
                     //    // Optional: set projection/visibility checks if needed
                     //}
 
-                    var result = MapLayersHandler.FileOpenHandler(files[0], $"Chart {chartName}", layerkey: $"chart_{chartName}", isVisible: isVisible);
-                    feedBack = result.errMsg;
-                    return result.success;
+                    //var result = MapLayersHandler.FileOpenHandler(files[0], $"Chart {chartName}", layerkey: $"chart_{chartName}", isVisible: isVisible);
+                    var success= await MapLayersHandler.FileOpenHandlerForImage(files[0], $"Chart {chartName}", layerkey: $"chart_{chartName}", isVisible: isVisible);
+                    ErrorMessage = MapLayersHandler.ErrorMessage;
+                    return success;
                 }
                 else
                 {
-                    feedBack = "File not found";
+                    ErrorMessage= "File not found";
                 }
             }
-            feedBack = "Folder charts not found";
+            ErrorMessage= "Folder charts not found";
             return false;
         }
 

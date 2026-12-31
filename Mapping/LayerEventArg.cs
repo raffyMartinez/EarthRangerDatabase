@@ -5,6 +5,9 @@ namespace EarthRangerDatabase.Mapping
 {
     public class LayerEventArg : EventArgs
     {
+        public bool BuildingLayerOverview { get; set; }
+
+        public bool OverviewExists { get; set; }
         public MapWinGIS.Point Point { get; set; }
         public Shapefile Shapefile { get; set; }
         public int LayerHandle { get; }

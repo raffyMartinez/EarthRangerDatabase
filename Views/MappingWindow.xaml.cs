@@ -18,6 +18,7 @@ using EarthRangerDatabase.Mapping;
 using EarthRangerDatabase.Database;
 using EarthRangerDatabase.Entities;
 using System.IO;
+using System.Windows.Threading;
 
 namespace EarthRangerDatabase.Views
 {
@@ -31,10 +32,17 @@ namespace EarthRangerDatabase.Views
         private NamedExtent _namedExtent;
         private tkCursorMode _cursorMode;
         private bool _pickPointForEventLocation;
+        private DispatcherTimer _timer;
 
         //public delegate void MapWindowStateHandler( MappingWindowStateEventArg e);
         //public event MapWindowStateHandler MapWindowStateChanged;
 
+        private void OnTimerTick(object sender, EventArgs e)
+        {
+            _timer.Stop();
+            panelStatus.Visibility = Visibility.Collapsed;
+
+        }
         public static MappingWindow GetInstance(Window parent)
         {
             if (_hInstance == null)
@@ -73,6 +81,8 @@ namespace EarthRangerDatabase.Views
         private void MappingWindow_Loaded(object sender, RoutedEventArgs e)
         {
             InitializeMap();
+            _timer = new DispatcherTimer();
+            _timer.Tick += OnTimerTick;
             //MapWindowStateChanged?.Invoke(new MappingWindowStateEventArg(true));
 
         }
@@ -297,7 +307,77 @@ namespace EarthRangerDatabase.Views
             {
                 CommonLayersManager.LoadWPSFishingGrounds();
             }
+            MapLayersHandler.ToBuildOverview += MapLayersHandler_ToBuildOverview;
 
+        }
+
+        private void MapLayersHandler_ToBuildOverview(MapLayersHandler s, LayerEventArg e)
+        {
+
+            if (e.BuildingLayerOverview)
+            {
+                panelStatus.Dispatcher.BeginInvoke(
+                    DispatcherPriority.Normal, new DispatcherOperationCallback(delegate
+                   {
+                       panelStatus.Visibility = Visibility.Visible;
+                       return null;
+                   }), null);
+
+                progressBarMapwindow.Dispatcher.BeginInvoke(
+                  DispatcherPriority.Normal, new DispatcherOperationCallback(delegate
+                  {
+                      progressBarMapwindow.IsIndeterminate = true;
+                      //do what you need to do on UI Thread
+                      return null;
+                  }), null);
+
+                labelStatus.Dispatcher.BeginInvoke(
+                    DispatcherPriority.Normal, new DispatcherOperationCallback(delegate
+                    {
+                        labelStatus.Content = $"Building overview for {e.LayerName}";
+                        //do what you need to do on UI Thread
+                        return null;
+                    }), null);
+
+            }
+            else
+            {
+
+                progressBarMapwindow.Dispatcher.BeginInvoke(
+                  DispatcherPriority.Normal, new DispatcherOperationCallback(delegate
+                  {
+                      progressBarMapwindow.IsIndeterminate = false;
+                          //do what you need to do on UI Thread
+                          return null;
+                  }), null);
+
+                labelStatus.Dispatcher.BeginInvoke(
+                    DispatcherPriority.Normal, new DispatcherOperationCallback(delegate
+                    {
+                        labelStatus.Content = $"Finished building overview for {e.LayerName}";
+                            //do what you need to do on UI Thread
+                            return null;
+                    }), null);
+
+
+                if (!e.OverviewExists)
+                {
+                    _timer.Interval = TimeSpan.FromSeconds(3);
+                    _timer.Start();
+                }
+                else
+                {
+
+                    panelStatus.Dispatcher.BeginInvoke(
+                        DispatcherPriority.Normal, new DispatcherOperationCallback(delegate
+                       {
+                           panelStatus.Visibility = Visibility.Collapsed;
+                           return null;
+                       }), null);
+                }
+
+
+            }
         }
 
         //private void OnMapInterActionHandler_PointPicked(LayerEventArg e)
@@ -472,7 +552,7 @@ namespace EarthRangerDatabase.Views
                 }
             }
         }
-        public void AddCommonlyUsedLayer(string layer)
+        public async void AddCommonlyUsedLayer(string layer)
         {
             bool success = false;
             bool toBeImplemented = false;
@@ -484,7 +564,7 @@ namespace EarthRangerDatabase.Views
                     break;
                 case "chart 4723AHC":
                     string chartName = layer.Split(' ')[1];
-                    success = CommonLayersManager.AddChart(chartName, out feedfBack, true);
+                    success = await CommonLayersManager.AddChart(chartName, true);
                     break;
                 case "coast guard":
                     success = CommonLayersManager.AddCGStationsPoints(out feedfBack, true, true);
@@ -534,12 +614,12 @@ namespace EarthRangerDatabase.Views
             MapWindowManager.MapLayersHandler.CurrentMapLayer.LayerKey = layer;
         }
 
-        
+
         private async void onMenuItemClick(object sender, RoutedEventArgs e)
         {
 
             switch (((MenuItem)sender).Name)
-            
+
             {
                 case "menuImageryDate":
                     var center_pt = MapControl.Extents.Center;
@@ -572,6 +652,7 @@ namespace EarthRangerDatabase.Views
         private void OnWindowClosed(object sender, EventArgs e)
         {
             //MapWindowStateChanged?.Invoke(new MappingWindowStateEventArg(false));
+            MapLayersHandler.ToBuildOverview -= MapLayersHandler_ToBuildOverview;
             Owner.Focus();
         }
 

@@ -164,6 +164,7 @@ namespace EarthRangerDatabase.Views
                     if (val != null && string.Equals(val.ToString().Trim(), location, StringComparison.OrdinalIgnoreCase))
                     {
                         _locationSF.EditDeleteShape(n) ;
+                        break;
                     }
                 }
             }

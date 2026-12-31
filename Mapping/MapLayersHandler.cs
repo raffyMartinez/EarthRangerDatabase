@@ -31,6 +31,11 @@ namespace EarthRangerDatabase.Mapping
     /// </summary>
     public class MapLayersHandler : IDisposable, IEnumerable<MapLayer>
     {
+        //public static event EventHandler ToBuildOverview;
+
+        public delegate void BuildLayerOverviewHandler( MapLayersHandler s, LayerEventArg e);
+        public event BuildLayerOverviewHandler ToBuildOverview;
+
         public event EventHandler RequestProxyImage;
         private string _layerKey;
         private string _fileMapState;
@@ -950,8 +955,18 @@ namespace EarthRangerDatabase.Mapping
             return (success, errMsg);
         }
 
-        public bool LoadScannedMapWithOverviews(AxMapWinGIS.AxMap axMap, string tifPath)
+        public Task<bool> LoadScannedMapWithOverviewsTask(AxMap axMap, string tifPath )
         {
+            return Task.Run(() => LoadScannedMapWithOverviews(axMap, tifPath));
+        }
+        private bool LoadScannedMapWithOverviews(AxMapWinGIS.AxMap axMap, string tifPath)
+        {
+            LayerEventArg le = new LayerEventArg(Path.GetFileName(tifPath))
+            {
+                BuildingLayerOverview = true,
+            };
+
+            ToBuildOverview?.Invoke(this, le);
             bool success = true;
 
             if (!File.Exists(tifPath))
@@ -982,16 +997,67 @@ namespace EarthRangerDatabase.Mapping
 
                 if (!success)
                 {
-                    Console.WriteLine("GdalBuildOverviews failed: " +
-                                    gdalUtils.ErrorMsg[gdalUtils.LastErrorCode] +
-                                    " | Details: " + gdalUtils.DetailedErrorMsg);
+                    ErrorMessage = "GdalBuildOverviews failed: " +
+                                   gdalUtils.ErrorMsg[gdalUtils.LastErrorCode] +
+                                   " | Details: " + gdalUtils.DetailedErrorMsg;
                 }
             }
+            else
+            {
+                le.OverviewExists = true;
+            }
 
-
+            le.BuildingLayerOverview = false;
+            ToBuildOverview?.Invoke(this, le);
             return success;
         }
 
+        public string ErrorMessage { get; set; }
+        public async Task<bool> FileOpenHandlerForImage(
+                        string fileName,
+                        string layerName = "",
+                        bool reproject = false,
+                        string layerkey = "",
+                        bool layerAtBottom = false,
+                        bool isVisible = true,
+                        bool showInLayersUI = true
+            )
+        {
+            ErrorMessage = string.Empty;
+            bool hasOverview = false;
+            bool success = false;
+
+            var fm = new FileManager();
+            if (!fm.get_IsSupported(fileName))
+            {
+                ErrorMessage = "Datasource isn't supported by MapWinGIS";
+            }
+            else
+            {
+                if (fm.IsRgbImage[fileName])
+                {
+                    var img = new MapWinGIS.Image();
+                    hasOverview = await LoadScannedMapWithOverviewsTask(MapControl, fileName);
+                    if (!img.Open(fileName, ImageType.USE_FILE_EXTENSION, false, null))
+                    {
+                        Console.WriteLine("Failed to open image: " + img.get_ErrorMsg(img.LastErrorCode));
+                        ErrorMessage = "Failed to load image";
+                    }
+                    else
+                    {
+                        if (AddLayer(img, layerKey: layerkey) < 0)
+                        {
+                            ErrorMessage = "Failed to add layer to map";
+                        }
+                        else
+                        {
+                            success = true;
+                        }
+                    }
+                }
+            }
+            return success;
+        }
         /// <summary>
         /// Handles the opening of map layer files from a file open dialog
         /// </summary>
@@ -1026,7 +1092,7 @@ namespace EarthRangerDatabase.Mapping
                     if (!img.Open(fileName, ImageType.USE_FILE_EXTENSION, false, null))
                     {
                         Console.WriteLine("Failed to open image: " + img.get_ErrorMsg(img.LastErrorCode));
-                        success= false;
+                        success = false;
                         errMsg = "Failed to load image";
                     }
                     else
@@ -1105,7 +1171,7 @@ namespace EarthRangerDatabase.Mapping
                             var worldFile = $@"{folderPath}\{file}.{WorldfileExtension(ext)}";
                             var image = obj as MapWinGIS.Image;
                             bool hasCrs = image != null && image.GeoProjection != null && !image.GeoProjection.IsEmpty;
-                            
+
 
                             if (File.Exists(prjFile) || File.Exists(worldFile) || hasCrs)
                             {

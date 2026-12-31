@@ -80,8 +80,12 @@ namespace EarthRangerDatabase.Mapping
             {
                 _mapLayersHandler = value;
                 MapLayersViewModel = new MapLayersViewModel(_mapLayersHandler);
+
             }
         }
+
+
+
         public static Window OwnerWindow { get; set; }
 
         public static Window MainWindow { get; set; }
@@ -91,7 +95,9 @@ namespace EarthRangerDatabase.Mapping
         private static void MapWindowForm_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
 
+
             MappingWindow = null;
+            
 
         }
         public static MappingWindow OpenMapWindow(Window ownerWindow, bool pickEventLocationPoint = false, bool hidden = false)

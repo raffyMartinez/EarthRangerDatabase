@@ -576,6 +576,8 @@ namespace EarthRangerDatabase
             // Set the rows
             dataGrid.ItemsSource = rows;
         }
+
+
         private void CreateGridOfEventSummaryByMonthEx(DataGrid dataGrid, List<MonthEventCounts> source)
         {
             // Clear existing columns
