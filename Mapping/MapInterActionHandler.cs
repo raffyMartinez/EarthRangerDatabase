@@ -131,6 +131,7 @@ namespace EarthRangerDatabase.Mapping
             _axMap.SendMouseDown = context.Length > 0;
         }
 
+        public string InteractionData { get; set; }
         private void OnMapContextMenuItemClicked(object sender, ToolStripItemClickedEventArgs e)
         {
             e.ClickedItem.Owner.Hide();

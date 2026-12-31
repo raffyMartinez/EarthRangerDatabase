@@ -94,7 +94,7 @@ namespace EarthRangerDatabase.Mapping
             MappingWindow = null;
 
         }
-        public static MappingWindow OpenMapWindow(Window ownerWindow, bool pickEventLocationPoint = false, bool hidden=false)
+        public static MappingWindow OpenMapWindow(Window ownerWindow, bool pickEventLocationPoint = false, bool hidden = false)
         {
 
             OwnerWindow = ownerWindow;
@@ -134,8 +134,18 @@ namespace EarthRangerDatabase.Mapping
 
             if (MapLayersWindow != null)
             {
-                MapLayersWindow.Visibility = Visibility.Visible;
+                try
+                {
+                    MapLayersWindow.Visibility = Visibility.Visible;
+                }
+                catch
+                {
+                    //ignore
+                }
+
+
                 MapLayersWindow.BringIntoView();
+
             }
 
             if (ShapeFileAttributesWindow != null)

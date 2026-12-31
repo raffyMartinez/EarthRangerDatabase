@@ -17,6 +17,7 @@ using EarthRangerDatabase.Database;
 using EarthRangerDatabase.Entities;
 using EarthRangerDatabase.Mapping;
 using System.Windows.Controls.Primitives;
+using System.Globalization;
 
 namespace EarthRangerDatabase.Views
 {
@@ -36,9 +37,24 @@ namespace EarthRangerDatabase.Views
         private bool _userCanEdit = false;
         private PropertyGrid _activePropertyGrid;
 
+        private void AutoAdjustPropertyGrid(PropertyGrid pg)
+        {
+            pg.SelectedObjectChanged += (s, e) =>
+                {
+                    // Dispatch at Loaded priority so PropertyGrid finishes generating PropertyItems
+                    pg.Dispatcher.BeginInvoke(
+                        new Action(() => AutoFitNameColumnWidth(pg)),
+                        System.Windows.Threading.DispatcherPriority.Loaded);
+                };
+        }
         public EventDetailsWindow()
         {
             InitializeComponent();
+
+            AutoAdjustPropertyGrid(propertyGridSelectedEvent);
+            AutoAdjustPropertyGrid(eventPropertyGrid);
+
+
             Loaded += OnEventsLinkedToPatrol_infoWindow_Loaded;
             Closing += OnEventDetailsWindow_Closing;
             Closed += OnEventDetailsWindow_Closed;
@@ -61,6 +77,12 @@ namespace EarthRangerDatabase.Views
         private void PropertyGridSelectedEvent_SelectedPropertyItemChanged(object sender, RoutedPropertyChangedEventArgs<PropertyItemBase> e)
         {
             _currentProperty = (PropertyItem)e.NewValue;
+            string prpName = _currentProperty.PropertyName;
+            if(prpName=="Location" || prpName == "TargetLocation")
+            {
+                var editor = (CoordinateInputControl)_currentProperty.Editor;
+                editor.PropertyName = prpName;
+            }
         }
 
         private void OnComboSelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -261,6 +283,7 @@ namespace EarthRangerDatabase.Views
             {
                 Owner.Focus();
             }
+            CoordinateInputControl.Clear();
         }
 
         private void OnEventDetailsWindow_Closing(object sender, System.ComponentModel.CancelEventArgs e)
@@ -765,7 +788,49 @@ namespace EarthRangerDatabase.Views
             }
         }
 
+        public static void AutoFitNameColumnWidth(PropertyGrid propertyGrid, double extraPadding = 36.0)
+        {
+            if (propertyGrid == null || propertyGrid.Properties == null || propertyGrid.Properties.Count == 0)
+                return;
 
+            // Ensure PropertyItems are generated before measuring
+            propertyGrid.UpdateLayout();
+
+            Typeface typeface = new Typeface(
+                propertyGrid.FontFamily,
+                propertyGrid.FontStyle,
+                propertyGrid.FontWeight,
+                propertyGrid.FontStretch);
+
+            double pixelsPerDip = VisualTreeHelper.GetDpi(propertyGrid).PixelsPerDip;
+            double maxWidth = 0;
+
+            foreach (PropertyItem item in propertyGrid.Properties)
+            {
+                if (string.IsNullOrEmpty(item.DisplayName))
+                    continue;
+
+                FormattedText formattedText = new FormattedText(
+                    item.DisplayName,
+                    CultureInfo.CurrentCulture,
+                    FlowDirection.LeftToRight,
+                    typeface,
+                    propertyGrid.FontSize,
+                    Brushes.Black,
+                    pixelsPerDip);
+
+                if (formattedText.Width > maxWidth)
+                {
+                    maxWidth = formattedText.Width;
+                }
+            }
+
+            // Add padding for category indentation, expander arrow, and cell margins
+            if (maxWidth > 0)
+            {
+                propertyGrid.NameColumnWidth = Math.Ceiling(maxWidth + extraPadding);
+            }
+        }
         private void SetEventTypeProperties(PropertyGrid prpGrid, string event_type)
         {
             int n = prpGrid.PropertyDefinitions.Count;
@@ -828,7 +893,7 @@ namespace EarthRangerDatabase.Views
                     prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("NumberCrew", "Crew", n++));
                     if (IsNew || _userCanEdit)
                     {
-                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetLocation", "Target location coordinate", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetLocation", "Target location coordinate (*)", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetReturnDate", "Target return date", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("ArrivalDate", "Actual return date", n++));
                     }
@@ -922,7 +987,7 @@ namespace EarthRangerDatabase.Views
                 prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("Priority_label", "Priority", n++));
                 if (IsNew)
                 {
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("Location", "Location coordinates", n++));
+                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("Location", "Location coordinates (+)", n++));
                     prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("Time", "Event time", n++));
                 }
                 else
