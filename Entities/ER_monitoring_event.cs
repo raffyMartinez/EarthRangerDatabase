@@ -513,6 +513,9 @@ namespace EarthRangerDatabase.Entities
         [JsonProperty("Number_of_Crew")]
         public int? NumberOfCrew { get; set; }
 
+        [JsonProperty("number_of_crew")]
+        public int? NumberOfCrewEx { get; set; }
+
         [JsonProperty("catch_yn")]
         public string CatchYn { get; set; }
         [JsonProperty("remarks")]
@@ -575,7 +578,7 @@ namespace EarthRangerDatabase.Entities
         [JsonProperty("priority_label")]
         public string Priority_label { get; set; }
 
-        
+
 
     }
 
@@ -610,7 +613,7 @@ namespace EarthRangerDatabase.Entities
         {
             Parent = parent;
         }
-
+        [JsonIgnore]
         public EarthRangerEventPayload Parent { get; private set; }
         [JsonIgnore]
         public string EventType => "departure";
@@ -627,8 +630,8 @@ namespace EarthRangerDatabase.Entities
         public EarthRangerEventPayload Parent { get; private set; }
         [JsonIgnore]
         public string EventType => "return_log-in";
-         [JsonProperty("hangin")]
-        public int SeaState { get; set; }
+        [JsonProperty("hangin")]
+        public int? SeaState { get; set; }
 
         //public FishingTripCatchDetails FishingTripCatch { get; set; }
 
@@ -690,8 +693,14 @@ namespace EarthRangerDatabase.Entities
         [JsonProperty("Target_Location")]
         public GeoLocation TargetLocationCoords { get; set; }
 
+        [JsonProperty("target_location_coord")]
+        public GeoLocation TargetLocationCoordsEx { get; set; }
+
         [JsonProperty("target_location")]
         public string TargetLocationName { get; set; }
+
+        [JsonProperty("target_location_name")]
+        public string TargetLocationNameEx { get; set; }
 
         // Species 1 - 6 (use double? so unused catch weights are omitted when null)
 
@@ -705,7 +714,7 @@ namespace EarthRangerDatabase.Entities
     public class PatrolInfoEventDetails : FishingTripDetails, IEventDetails
     {
         [JsonProperty("hangin")]
-        public int SeaState { get; set; }
+        public int? SeaState { get; set; }
         public PatrolInfoEventDetails(EarthRangerEventPayload parent)
         {
             Parent = parent;

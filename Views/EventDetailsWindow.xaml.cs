@@ -129,6 +129,10 @@ namespace EarthRangerDatabase.Views
 
             switch (propertyItem?.PropertyName)
             {
+                case "HasCatch":
+                    PropertyItem p = PropertyItemFromPropertyName(pg, "TotalCatchAllSpecies");
+                    UpdatePropertyVisibility(p, _erm.HasCatch);
+                    break;
                 case "BoatID":
                     _erm.BoatName = Database.Globals.BoatsViewModel.BoatsCollection.FirstOrDefault(t => t.BoatID == (int)propertyItem.Value).BoatName;
                     break;
@@ -851,21 +855,29 @@ namespace EarthRangerDatabase.Views
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("FisherOrgID", "Organization", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("OtherOrganization", "Other organization", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("BoatID", "Name of boat", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("BoatName", "Other name of boat", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("NumberCrew", "Crew", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("DepartureDate", "Departure date", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetLocationID", "Target location name", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("OtherTargetLocationName", "Other target location name", n++));
-                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("DepartureDate", "Departure date", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetLocation", "Target location coordinate (*)", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetReturnDate", "Target return date", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("Remarks", "Remarks", n++));
                     }
                     else
                     {
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("OrganizationEx", "Organization", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("BoatName", "Name of boat", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("NumberCrewEx", "Crew", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetLocationName", "Target location name", n++));
                         prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("DepartureDateString", "Departure date", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("CoordinateAtTargetLocation", "Target location coordinate", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetReturnDateString", "Target return date", n++));
                     }
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("NumberCrew", "Crew", n++));
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("CoordinateAtTargetLocation", "Target location coordinate", n++));
+                    
+                    
 
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TargetReturnDateString", "Target return date", n++));
+                    
                     break;
                 case "patrol_info":
                     //prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("BoatName", "Name of boat", n++));
@@ -909,6 +921,9 @@ namespace EarthRangerDatabase.Views
                     prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TotalCatchAllSpecies", "Total catch weight", n++));
                     prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("SeaState", "Sea state (hangin)", n++));
                     prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("Remarks", "Remarks", n++));
+
+                    PropertyItem p = PropertyItemFromPropertyName(prpGrid, "TotalCatchAllSpecies");
+                    UpdatePropertyVisibility(p, isVisible: false);
                     break;
 
                 case "clear":
@@ -1132,8 +1147,9 @@ namespace EarthRangerDatabase.Views
             switch (((Button)sender).Name)
             {
                 case "buttonOK":
+                    string jsonPayload = null;
                     string user_id;
-                    if(System.Diagnostics.Debugger.IsAttached)
+                    if (System.Diagnostics.Debugger.IsAttached)
                     {
                         user_id = "3b7dcd31-3c92-45ed-8617-7f82170636fe";
                     }
@@ -1163,22 +1179,13 @@ namespace EarthRangerDatabase.Views
                     switch (NewEventType)
                     {
                         case "patrol_info":
+                        case "departure":
                             string org_name;
                             org_name = _erm.OtherOrganization;
                             if (string.IsNullOrEmpty(org_name))
                             {
                                 org_name = _erm.FisherOrg.FisherOrgName;
                             }
-                            erep.EventDetails = new PatrolInfoEventDetails(erep)
-                            {
-                                BoatName = _erm.BoatName,
-                                Organization = org_name,
-                                CatchYn = _erm.HasCatch ? "yes" : "no",
-                                NumberOfCrew = _erm.NumberCrew,
-                                Remarks = _erm.Remarks
-                            };
-
-                            var details = (PatrolInfoEventDetails)erep.EventDetails;
 
                             string fg_name;
                             fg_name = _erm.OtherTargetLocationName;
@@ -1186,38 +1193,88 @@ namespace EarthRangerDatabase.Views
                             {
                                 fg_name = FishingGroundViewModel.NameOfSelectedFishingGroundInMap;
                             }
-                            details.DatesAndTargetLocation = new DatesAndTargetLocation
+
+                            switch (NewEventType)
                             {
-                                DepartureDate = _erm.DepartureDate,
-                                TargetReturnDateLogIn = _erm.TargetReturnDate,
-                                ActualArrivalDateLogIn = _erm.ArrivalDate,
-                                TargetLocationName = fg_name,
+                                case "patrol_info":
 
-                                TargetLocationCoords = new GeoLocation
-                                {
-                                    Latitude = _erm.TargetLocation.Latitude,
-                                    Longitude = _erm.TargetLocation.Longitude
-                                },
-                            };
+                                    erep.EventDetails = new PatrolInfoEventDetails(erep)
+                                    {
+                                        BoatName = _erm.BoatName,
+                                        Organization = org_name,
+                                        CatchYn = _erm.HasCatch ? "yes" : "no",
+                                        NumberOfCrew = _erm.NumberCrew,
+                                        Remarks = _erm.Remarks
+                                    };
 
-                            if (details.CatchYn == "yes")
-                            {
-                                FishingTripCatchDetails ftcd = new FishingTripCatchDetails
-                                {
+                                    var details = (PatrolInfoEventDetails)erep.EventDetails;
 
-                                    TotalCatchAllSpeciesCombinedKg = _erm.TotalCatchAllSpecies,
-                                    Species1 = "sp 1",
-                                    Species1CatchKg = .92,
-                                };
-                                details.FishingTripCatch = ftcd;
 
+                                    details.DatesAndTargetLocation = new DatesAndTargetLocation
+                                    {
+                                        DepartureDate = _erm.DepartureDate,
+                                        TargetReturnDateLogIn = _erm.TargetReturnDate,
+                                        ActualArrivalDateLogIn = _erm.ArrivalDate,
+                                        TargetLocationName = fg_name,
+
+                                        TargetLocationCoords = new GeoLocation
+                                        {
+                                            Latitude = _erm.TargetLocation.Latitude,
+                                            Longitude = _erm.TargetLocation.Longitude
+                                        },
+                                    };
+
+                                    if (details.CatchYn == "yes")
+                                    {
+                                        FishingTripCatchDetails ftcd = new FishingTripCatchDetails
+                                        {
+
+                                            TotalCatchAllSpeciesCombinedKg = _erm.TotalCatchAllSpecies,
+                                            Species1 = "sp 1",
+                                            Species1CatchKg = .92,
+                                        };
+                                        details.FishingTripCatch = ftcd;
+
+                                    }
+                                    break;
+                                case "departure":
+                                    erep.EventDetails = new DepartureEventDetails(erep)
+                                    {
+                                        BoatName = _erm.BoatName,
+                                        Organization = org_name,
+                                        NumberOfCrewEx = _erm.NumberCrew,
+                                        Remarks = _erm.Remarks
+                                    };
+
+                                    var dep_details = (DepartureEventDetails)erep.EventDetails;
+
+
+                                    dep_details.DatesAndTargetLocation = new DatesAndTargetLocation
+                                    {
+                                        DepartureDate = _erm.DepartureDate,
+                                        TargetReturnDateLogIn = _erm.TargetReturnDate,
+                                        TargetLocationNameEx = fg_name,
+
+                                        TargetLocationCoordsEx = new GeoLocation
+                                        {
+                                            Latitude = _erm.TargetLocation.Latitude,
+                                            Longitude = _erm.TargetLocation.Longitude
+                                        },
+                                    };
+                                    break;
                             }
                             break;
-                        case "departure":
-
+                        case "return-log_in":
+                            break;
+                        case "clear":
+                            break;
+                        case "harassment":
+                            break;
+                        case "vessel_of_interest":
                             break;
                     }
-                    string jsonBody = Newtonsoft.Json.JsonConvert.SerializeObject(erep, _jsonSettings);
+                    
+                    jsonPayload = Newtonsoft.Json.JsonConvert.SerializeObject(erep, _jsonSettings);
 
 
                     break;

@@ -16,7 +16,7 @@
             <RowDefinition x:Name="rowCalendar" Height="*"/>
             <RowDefinition x:Name="rowStats" Height="*"/>
             <RowDefinition x:Name="rowUsers" Height="*"/>
-            <RowDefinition Height="30"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Menu VerticalAlignment="Center">
             <MenuItem Header="File" x:Name="menuItemFile" >
@@ -103,7 +103,7 @@
         <Grid Grid.Row="5" x:Name="gridForUsers" Visibility="Collapsed">
             
         </Grid>
-        <WrapPanel  Grid.Row="6" x:Name="statusPanel" VerticalAlignment="Center">
+        <WrapPanel  Grid.Row="6" x:Name="statusPanel" VerticalAlignment="Center" Visibility="Collapsed">
             <ProgressBar x:Name="progressBar" Height="20" Width="200" Margin="10 0 0 0"/>
             <Label x:Name="progressLabel" Content="this is a label for the progress bar"/>
         </WrapPanel>
