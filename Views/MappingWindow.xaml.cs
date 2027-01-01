@@ -201,11 +201,12 @@ namespace EarthRangerDatabase.Views
 
 
             Entities.FishingGroundCatalogItem match = Database.Globals.FishingGroundViewModel.FishingGroundCatalog.FirstOrDefault(a => a.FishingGroundId == locationId);
-
+            FishingGroundViewModel.NameOfSelectedFishingGroundInMap = match.FishingGroundNameClean;
             if (match == null || !match.HasShape || match.ShapeIndex < 0 || match.ShapeIndex >= fg_shapefile.NumShapes)
             {
                 if (locationId != 0) //when OTHER is selected as fishing ground name (when name is not in the combo dropdown)
                 {
+                    
                     MapControl.Redraw();
                     MessageBox.Show(
                         $"Shape not found. \r\n\r\n No matching polygon shape was found in the shapefile layer for Location ID {locationId}.",
@@ -219,6 +220,17 @@ namespace EarthRangerDatabase.Views
             //fg_shapefile.ShapeSelected[match.ShapeIndex] = true;
             fg_shapefile.VisibilityExpression = $"[Index] = {match.ShapeIndex + 1}";
 
+            //int fieldIndex = fg_shapefile.get_FieldIndexByName("FGName");
+            //object val = fg_shapefile.get_CellValue(fieldIndex, match.ShapeIndex);
+            //if(val!=null)
+            //{
+            //    FishingGroundViewModel.NameOfSelectedFishingGroundInMap = val as string;
+            //}
+            //else
+            //{
+            //    FishingGroundViewModel.NameOfSelectedFishingGroundInMap = string.Empty;
+            //}
+       
 
 
             if (ml.Handle >= 0)

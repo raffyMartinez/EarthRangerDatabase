@@ -204,6 +204,7 @@
     <Compile Include="Entities\ItemsSources\FishingGroundItemsSource.cs" />
     <Compile Include="Entities\ItemsSources\FisherOrgsItemSource.cs" />
     <Compile Include="Entities\ItemsSources\PriorityLevelsItemsSource.cs" />
+    <Compile Include="Entities\ItemsSources\HangintemsSource.cs" />
     <Compile Include="Entities\ItemsSources\StateItemsSource.cs" />
     <Compile Include="Entities\LocationDetails.cs" />
     <Compile Include="Entities\NamedExtent.cs" />

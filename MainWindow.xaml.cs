@@ -18,6 +18,8 @@ using EarthRangerDatabase.Database;
 using EarthRangerDatabase.Mapping;
 using MapWinGIS;
 using EarthRangerDatabase.Views;
+using System.Diagnostics;
+
 namespace EarthRangerDatabase
 {
     /// <summary>
@@ -1017,6 +1019,28 @@ namespace EarthRangerDatabase
                     buttons: System.Windows.Forms.MessageBoxButtons.OK
                 );
         }
+
+        private void ShowNewEventWindow()
+        {
+            Views.SelectNewEventTypeWindow nevw = new Views.SelectNewEventTypeWindow();
+            nevw.Owner = this;
+            if ((bool)nevw.ShowDialog())
+            {
+                NewEventType = nevw.NewEventType;
+                var edw = Views.EventDetailsWindow.GetInstance(this);
+                edw.IsNew = true;
+                if (edw.IsVisible)
+                {
+                    edw.BringIntoView();
+                }
+                else
+                {
+                    edw.Show();
+                }
+                edw.NewEventType = NewEventType;
+
+            }
+        }
         private async void OnMenuItemClick(object sender, RoutedEventArgs e)
         {
             string menuItem = ((MenuItem)sender).Name;
@@ -1033,42 +1057,32 @@ namespace EarthRangerDatabase
                     }
                     break;
                 case "menuItemNewEvent":
-                    if (!EarthRangerLogin.LoginSuccess)
+                    if (Debugger.IsAttached)
                     {
-                        await DoEarthRangerLogin();
-                    }
-
-                    if (EarthRangerLogin.LoginSuccess && EarthRangerLogin.UserProfile.data.permissions.@event.Contains("add"))
-                    {
-                        Views.SelectNewEventTypeWindow nevw = new Views.SelectNewEventTypeWindow();
-                        nevw.Owner = this;
-                        if ((bool)nevw.ShowDialog())
-                        {
-                            NewEventType = nevw.NewEventType;
-                            var edw = Views.EventDetailsWindow.GetInstance(this);
-                            edw.IsNew = true;
-                            if (edw.IsVisible)
-                            {
-                                edw.BringIntoView();
-                            }
-                            else
-                            {
-                                edw.Show();
-                            }
-                            edw.NewEventType = NewEventType;
-
-                        }
+                        ShowNewEventWindow();
                     }
                     else
                     {
-                        if (EarthRangerLogin.LoginSuccess)
+                        if (!EarthRangerLogin.LoginSuccess)
                         {
-                            MessageBox.Show(
-                                "No permission to add event",
-                                Database.Globals.MessageBoxCaption,
-                                MessageBoxButton.OK,
-                                MessageBoxImage.Information
-                                );
+                            await DoEarthRangerLogin();
+                        }
+
+                        if (EarthRangerLogin.LoginSuccess && EarthRangerLogin.UserProfile.data.permissions.@event.Contains("add"))
+                        {
+                            ShowNewEventWindow();
+                        }
+                        else
+                        {
+                            if (EarthRangerLogin.LoginSuccess)
+                            {
+                                MessageBox.Show(
+                                    "No permission to add event",
+                                    Database.Globals.MessageBoxCaption,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Information
+                                    );
+                            }
                         }
                     }
                     break;

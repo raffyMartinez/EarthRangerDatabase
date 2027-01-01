@@ -52,6 +52,8 @@ namespace EarthRangerDatabase.Entities
                 return seaStateString;
             }
         }
+
+        [ItemsSource(typeof(HangintemsSource))]
         public int? SeaState { get; set; }
         public string IsGlobeStarlinkAvailable { get; set; }
         public List<ER_monitoring_event> ChildEvents { get; set; } = new List<ER_monitoring_event>();
@@ -306,24 +308,26 @@ namespace EarthRangerDatabase.Entities
 
         private int _targetLocationID;
         [Editor(typeof(SelectFishingGroundEditor), typeof(SelectFishingGroundEditor))]
-        public int TargetLocationID { get {return _targetLocationID; }
+        public int TargetLocationID
+        {
+            get { return _targetLocationID; }
             set
             {
                 _targetLocationID = value;
                 Location = new Mapping.Coordinate();
                 TargetLocation = new Mapping.Coordinate();
-            } 
+            }
         }
         public string TargetLocationName { get; set; }
 
         public string OtherTargetLocationName { get; set; }
 
 
-        
+
 
         [Editor(typeof(CoordiinateInputEditor), typeof(CoordiinateInputEditor))]
         public Mapping.Coordinate TargetLocation { get; set; }
-        
+
         public double? TargetLocationX { get; set; }
         public double? TargetLocationY { get; set; }
 
@@ -506,12 +510,12 @@ namespace EarthRangerDatabase.Entities
         [JsonProperty("organization")]
         public string Organization { get; set; }
 
-        [JsonProperty("number_of_crew")]
+        [JsonProperty("Number_of_Crew")]
         public int? NumberOfCrew { get; set; }
 
         [JsonProperty("catch_yn")]
         public string CatchYn { get; set; }
-
+        [JsonProperty("remarks")]
         public string Remarks { get; set; }
         [JsonIgnore]
         public FishingTripCatchDetails FishingTripCatch { get; set; }
@@ -563,7 +567,16 @@ namespace EarthRangerDatabase.Entities
         [JsonProperty("event_details")]
         public IEventDetails EventDetails { get; set; }
 
-        public string Remarks { get; set; }
+        //[JsonProperty("remarks")]
+        //public string Remarks { get; set; }
+
+        [JsonProperty("state")]
+        public string State { get; set; }
+        [JsonProperty("priority_label")]
+        public string Priority_label { get; set; }
+
+        
+
     }
 
     public class GeoLocation
@@ -614,6 +627,8 @@ namespace EarthRangerDatabase.Entities
         public EarthRangerEventPayload Parent { get; private set; }
         [JsonIgnore]
         public string EventType => "return_log-in";
+         [JsonProperty("hangin")]
+        public int SeaState { get; set; }
 
         //public FishingTripCatchDetails FishingTripCatch { get; set; }
 
@@ -623,8 +638,8 @@ namespace EarthRangerDatabase.Entities
 
     public class FishingTripCatchDetails
     {
-        [JsonProperty("hangin")]
-        public string SeaState { get; set; }
+        //[JsonProperty("hangin")]
+        //public string SeaState { get; set; }
 
         [JsonProperty("total_catch_all_species_combined_kg")]
         public double? TotalCatchAllSpeciesCombinedKg { get; set; }
@@ -689,7 +704,8 @@ namespace EarthRangerDatabase.Entities
     }
     public class PatrolInfoEventDetails : FishingTripDetails, IEventDetails
     {
-
+        [JsonProperty("hangin")]
+        public int SeaState { get; set; }
         public PatrolInfoEventDetails(EarthRangerEventPayload parent)
         {
             Parent = parent;

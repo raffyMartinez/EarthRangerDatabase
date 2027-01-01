@@ -13,6 +13,7 @@ namespace EarthRangerDatabase.Entities
     {
         public int FishingGroundId { get; set; }
         public string FishingGroundName { get; set; }
+        public string FishingGroundNameClean { get; set; }
         public bool HasShape { get; set; }
         public int ShapeIndex { get; set; } = -1;
     }
@@ -31,7 +32,7 @@ namespace EarthRangerDatabase.Entities
 
         public List<FishingGroundCatalogItem> FishingGroundCatalog { get; private set; }
 
-        public  List<FishingGroundCatalogItem> BuildFishingGroundCatalog(
+        public List<FishingGroundCatalogItem> BuildFishingGroundCatalog(
             MapWinGIS.Shapefile sf,
             IEnumerable<int> knownLocationIds = null,
             string nameField = "NAME",
@@ -61,40 +62,42 @@ namespace EarthRangerDatabase.Entities
                     {
                         FishingGroundId = id,
                         FishingGroundName = $"{rawName} (ID: {id})",
+                        FishingGroundNameClean = rawName,
                         HasShape = true,
                         ShapeIndex = i
-                    });
+                    }); ;
                     seenIds.Add(id);
                 }
             }
 
             // Include locations that exist in event records/tables but lack a shapefile polygon
 
-                foreach (var fg in FishingGroundCollection)
+            foreach (var fg in FishingGroundCollection)
+            {
+                if (fg.FishingGroundID != 0 && !seenIds.Contains(fg.FishingGroundID))
                 {
-                    if (fg.FishingGroundID!=0 && !seenIds.Contains(fg.FishingGroundID))
+                    result.Add(new FishingGroundCatalogItem
                     {
-                        result.Add(new FishingGroundCatalogItem
-                        {
-                            FishingGroundId = fg.FishingGroundID,
-                            FishingGroundName= $"{fg.FishingGroundName} (No shape in layer)",
-                            HasShape = false,
-                            ShapeIndex = -1
-                        });
-                        seenIds.Add(fg.FishingGroundID);
-                    }
+                        FishingGroundId = fg.FishingGroundID,
+                        FishingGroundName = $"{fg.FishingGroundName} (No shape in layer)",
+                        FishingGroundNameClean = fg.FishingGroundName,
+                        HasShape = false,
+                        ShapeIndex = -1
+                    });
+                    seenIds.Add(fg.FishingGroundID);
                 }
-            
+            }
 
-            
-            result.Sort((x,y)=>string.Compare(x.FishingGroundName, y.FishingGroundName, StringComparison.OrdinalIgnoreCase));
+
+
+            result.Sort((x, y) => string.Compare(x.FishingGroundName, y.FishingGroundName, StringComparison.OrdinalIgnoreCase));
 
             FishingGroundCatalogItem fgci = new FishingGroundCatalogItem
             {
-                FishingGroundId=0,
-                FishingGroundName="OTHER",
-                HasShape=false,
-                ShapeIndex=-1
+                FishingGroundId = 0,
+                FishingGroundName = "OTHER",
+                HasShape = false,
+                ShapeIndex = -1
             };
             result.Insert(0, fgci);
 
@@ -129,8 +132,13 @@ namespace EarthRangerDatabase.Entities
         {
             FishingGroundRepository = new FishingGroundRepository();
             FishingGroundCollection = new ObservableCollection<FishingGround>(FishingGroundRepository.FishingGrounds);
-            
+
             FishingGroundCollection.CollectionChanged += FishingGroundCollection_CollectionChanged;
+        }
+        public static string NameOfSelectedFishingGroundInMap{get;set;}
+        public string FishingGroundNameFromID(int id)
+        {
+            return FishingGroundCollection.FirstOrDefault(t => t.FishingGroundID == id).FishingGroundName;
         }
         public static bool SetCSV(FishingGround fg)
         {
