@@ -1064,41 +1064,50 @@ namespace EarthRangerDatabase.Views
             //    clickedElement = VisualTreeHelper.GetParent(clickedElement);
             //}
 
-            DependencyObject clickedElement = e.OriginalSource as DependencyObject;
-            DataGridRow clickedRow = null;
-
-            // Walk up the visual tree to detect column headers or data rows
-            while (clickedElement != null && clickedElement != dataGridCatchComposition)
+            if (((ER_monitoring_event)_activePropertyGrid.SelectedObject).HasCatch)
             {
-                if (clickedElement is DataGridColumnHeader)
+
+                DependencyObject clickedElement = e.OriginalSource as DependencyObject;
+                DataGridRow clickedRow = null;
+
+                // Walk up the visual tree to detect column headers or data rows
+                while (clickedElement != null && clickedElement != dataGridCatchComposition)
                 {
-                    e.Handled = true; // Block the context menu on column headers
-                    return;
+                    if (clickedElement is DataGridColumnHeader)
+                    {
+                        e.Handled = true; // Block the context menu on column headers
+                        return;
+                    }
+
+                    if (clickedElement is DataGridRow)
+                    {
+                        clickedRow = (DataGridRow)clickedElement;
+                        break;
+                    }
+
+                    clickedElement = VisualTreeHelper.GetParent(clickedElement);
                 }
 
-                if (clickedElement is DataGridRow)
+                // Select the right-clicked row, or clear selection if empty space was clicked
+                if (clickedRow != null)
                 {
-                    clickedRow = (DataGridRow)clickedElement;
-                    break;
+                    dataGridCatchComposition.SelectedItem = clickedRow.Item;
+                }
+                else
+                {
+                    dataGridCatchComposition.UnselectAll();
                 }
 
-                clickedElement = VisualTreeHelper.GetParent(clickedElement);
-            }
-
-            // Select the right-clicked row, or clear selection if empty space was clicked
-            if (clickedRow != null)
-            {
-                dataGridCatchComposition.SelectedItem = clickedRow.Item;
+                // Enable Edit/Delete only when a row is selected
+                bool hasSelection = dataGridCatchComposition.SelectedItem != null;
+                _editMenuItem.IsEnabled = hasSelection;
+                _deleteMenuItem.IsEnabled = hasSelection;
             }
             else
             {
-                dataGridCatchComposition.UnselectAll();
+                e.Handled = true;
+                MessageBox.Show("No catch for this event", Database.Globals.MessageBoxCaption, MessageBoxButton.OK, MessageBoxImage.Information);
             }
-
-            // Enable Edit/Delete only when a row is selected
-            bool hasSelection = dataGridCatchComposition.SelectedItem != null;
-            _editMenuItem.IsEnabled = hasSelection;
-            _deleteMenuItem.IsEnabled = hasSelection;
         }
         private void SetPropertiesForPatrolInfoEvent()
         {

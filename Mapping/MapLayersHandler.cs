@@ -1277,7 +1277,7 @@ namespace EarthRangerDatabase.Mapping
             }
             return h;
         }
-
+        public bool UniqueLayerKeyInLayersUI { get; set; }
         public void SetAsPointLayerFromDatabase(MapLayer ly)
         {
             ly.IsPointDatabaseLayer = true;

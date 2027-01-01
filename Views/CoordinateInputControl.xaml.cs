@@ -102,9 +102,10 @@ namespace EarthRangerDatabase.Views
                     catLocation.Expression = "[Location] = \"Event location\"";
                     catLocation.DrawingOptions.PointType = tkPointSymbolType.ptSymbolFontCharacter;
                     catLocation.DrawingOptions.FontName = "Wingdings 2";
-                    catLocation.DrawingOptions.PointCharacter = 200; // medium + symbol
-                    catLocation.DrawingOptions.PointSize = 12;
-                    catLocation.DrawingOptions.FillColor = new Utils().ColorByName(tkMapColor.YellowGreen);
+                    catLocation.DrawingOptions.PointCharacter = 201; // medium + symbol
+                    catLocation.DrawingOptions.PointSize = 14;
+                    catLocation.DrawingOptions.LineVisible = false;
+                    catLocation.DrawingOptions.FillColor = new Utils().ColorByName(tkMapColor.HotPink);
 
                     // Category 2: Another value with a different shape and color
                     ShapefileCategory catTarget = _locationSF.Categories.Add("Alert");
@@ -112,7 +113,8 @@ namespace EarthRangerDatabase.Views
                     catTarget.DrawingOptions.PointType = tkPointSymbolType.ptSymbolFontCharacter;
                     catTarget.DrawingOptions.FontName = "Wingdings 2";
                     catTarget.DrawingOptions.PointCharacter = 221; // medium * symbol
-                    catTarget.DrawingOptions.PointSize = 12;
+                    catTarget.DrawingOptions.PointSize = 14;
+                    catTarget.DrawingOptions.LineVisible = false;
                     catTarget.DrawingOptions.FillColor = new Utils().ColorByName(tkMapColor.Orange);
                 }
             }
@@ -125,7 +127,11 @@ namespace EarthRangerDatabase.Views
                 _mapInterActionHandler = value;
                 CreatePointShapefile();
                 //_mapInterActionHandler.MapControl.AddLayer(PointLocation, true);
-                MapWindowManager.MapLayersHandler.AddLayer(PointLocation, "Locations from map", layerKey: "locations from map");
+                string key = "locations from map";
+                if (MapWindowManager.MapLayersHandler.get_MapLayerByKey(key) == null)
+                {
+                    MapWindowManager.MapLayersHandler.AddLayer(PointLocation, "Locations from map", layerKey: key);
+                }
             }
         }
         public static Shapefile PointLocation { get { return _locationSF; } }
@@ -158,12 +164,12 @@ namespace EarthRangerDatabase.Views
 
             if (_locationSF.EditingShapes)
             {
-                for(int n=0; n<_locationSF.NumShapes; n++)
+                for (int n = 0; n < _locationSF.NumShapes; n++)
                 {
                     object val = _locationSF.get_CellValue(fieldIndex, n);
                     if (val != null && string.Equals(val.ToString().Trim(), location, StringComparison.OrdinalIgnoreCase))
                     {
-                        _locationSF.EditDeleteShape(n) ;
+                        _locationSF.EditDeleteShape(n);
                         break;
                     }
                 }
