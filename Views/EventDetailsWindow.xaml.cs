@@ -842,11 +842,26 @@ namespace EarthRangerDatabase.Views
             switch (event_type)
             {
                 case "return_log-in":
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("DepartureDateString", "Departure date", n++));
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("ArrivalDateString", "Actual return date", n++));
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("HasCatch", "Has catch", n++));
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TotalCatchAllSpecies", "Total catch weight", n++));
-                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("SeaStateFromSeaStateCode", "Sea state", n++));
+                    if (IsNew)
+                    {
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("DepartureDateDay", "Departure date", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("ArrivalDate", "Actual return date", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("HasCatch", "Has catch", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TotalCatchAllSpecies", "Total catch weight", n++));
+                    }
+                    else
+                    {
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("DepartureDateString", "Departure date", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("ArrivalDateString", "Actual return date", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("HasCatch", "Has catch", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("TotalCatchAllSpecies", "Total catch weight", n++));
+                        prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("SeaStateFromSeaStateCode", "Sea state", n++));
+                    }
+                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("SeaState", "Sea state (hangin)", n++));
+                    prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("Remarks", "Remarks", n++));
+
+                    PropertyItem p = PropertyItemFromPropertyName(prpGrid, "TotalCatchAllSpecies");
+                    UpdatePropertyVisibility(p, isVisible: false);
                     break;
                 case "departure":
                     if (IsNew)
@@ -922,7 +937,7 @@ namespace EarthRangerDatabase.Views
                     prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("SeaState", "Sea state (hangin)", n++));
                     prpGrid.PropertyDefinitions.Add(CreatePropertyDefinition("Remarks", "Remarks", n++));
 
-                    PropertyItem p = PropertyItemFromPropertyName(prpGrid, "TotalCatchAllSpecies");
+                    p = PropertyItemFromPropertyName(prpGrid, "TotalCatchAllSpecies");
                     UpdatePropertyVisibility(p, isVisible: false);
                     break;
 
@@ -1173,7 +1188,8 @@ namespace EarthRangerDatabase.Views
                         },
 
                         Time = _erm.Time,
-
+                        State = _erm.State,
+                        Priority_label = _erm.Priority_label
                     };
 
                     switch (NewEventType)
@@ -1204,7 +1220,8 @@ namespace EarthRangerDatabase.Views
                                         Organization = org_name,
                                         CatchYn = _erm.HasCatch ? "yes" : "no",
                                         NumberOfCrew = _erm.NumberCrew,
-                                        Remarks = _erm.Remarks
+                                        Remarks = _erm.Remarks,
+                                        SeaState = _erm.SeaState,
                                     };
 
                                     var details = (PatrolInfoEventDetails)erep.EventDetails;
@@ -1222,6 +1239,7 @@ namespace EarthRangerDatabase.Views
                                             Latitude = _erm.TargetLocation.Latitude,
                                             Longitude = _erm.TargetLocation.Longitude
                                         },
+                                        
                                     };
 
                                     if (details.CatchYn == "yes")
@@ -1264,7 +1282,33 @@ namespace EarthRangerDatabase.Views
                                     break;
                             }
                             break;
-                        case "return-log_in":
+                        case "return_log-in":
+                            erep.EventDetails = new ReturnEventDetails(erep)
+                            {
+                                Remarks = _erm.Remarks,
+                                CatchYn = _erm.HasCatch ? "yes" : "no",
+                                SeaState = _erm.SeaState
+                            };
+
+                            var ret_details = (ReturnEventDetails)erep.EventDetails;
+
+                            ret_details.DatesAndTargetLocation = new DatesAndTargetLocation
+                            {
+                                DepartureDate = _erm.DepartureDateDay,
+                                ActualArrivalDateLogIn = _erm.ArrivalDate
+                            };
+
+                            if(ret_details.CatchYn=="yes")
+                            {
+                                FishingTripCatchDetails ftcd = new FishingTripCatchDetails
+                                {
+
+                                    TotalCatchAllSpeciesCombinedKg = _erm.TotalCatchAllSpecies,
+                                    Species1 = "sp 3",
+                                    Species1CatchKg = .25,
+                                };
+                                ret_details.FishingTripCatch = ftcd;
+                            }
                             break;
                         case "clear":
                             break;

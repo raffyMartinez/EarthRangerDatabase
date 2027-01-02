@@ -353,6 +353,8 @@ namespace EarthRangerDatabase.Entities
             }
         }
 
+        [Editor(typeof(EasyDateEditor), typeof(EasyDateEditor))]
+        public DateTime? DepartureDateDay { get; set; }
         [Editor(typeof(EasyDateTimeEditorClocked), typeof(EasyDateTimeEditorClocked))]
         public DateTime? DepartureDate { get; set; }
         [Editor(typeof(EasyDateTimeEditorClocked), typeof(EasyDateTimeEditorClocked))]
@@ -621,12 +623,15 @@ namespace EarthRangerDatabase.Entities
 
     }
 
-    public class ReturnEventDetails : FishingTripCatchDetails, IEventDetails
+   // public class ReturnEventDetails : FishingTripCatchDetails, IEventDetails
+    public class ReturnEventDetails : FishingTripDetails, IEventDetails
     {
         public ReturnEventDetails(EarthRangerEventPayload parent)
         {
             Parent = parent;
         }
+
+        [JsonIgnore]
         public EarthRangerEventPayload Parent { get; private set; }
         [JsonIgnore]
         public string EventType => "return_log-in";
@@ -710,6 +715,8 @@ namespace EarthRangerDatabase.Entities
 
         [JsonProperty("actual_arrival_date_log_in")]
         public DateTime? ActualArrivalDateLogIn { get; set; }
+
+        
     }
     public class PatrolInfoEventDetails : FishingTripDetails, IEventDetails
     {

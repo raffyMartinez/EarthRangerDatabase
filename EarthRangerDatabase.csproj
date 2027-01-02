@@ -250,6 +250,7 @@
     </Compile>
     <Compile Include="Views\EasyDateTimeEditor.cs" />
     <Compile Include="Views\EasyDateTimeEditorClocked.cs" />
+    <Compile Include="Views\EasyDateTimeEditorClockedEx.cs" />
     <Compile Include="Views\FishingGroundInputEditor.cs" />
     <Compile Include="Views\FishingGroundSelectControl.xaml.cs">
       <DependentUpon>FishingGroundSelectControl.xaml</DependentUpon>
